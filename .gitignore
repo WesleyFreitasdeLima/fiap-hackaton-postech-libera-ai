@@ -5,6 +5,15 @@ build/
 out/
 coverage/
 
+# Yarn
+**/.pnp
+**/.pnp.*
+**/.yarn/*
+!**/.yarn/patches
+!**/.yarn/plugins
+!**/.yarn/releases
+!**/.yarn/versions
+
 .env
 .env.*
 !.env.example
@@ -13,9 +22,14 @@ coverage/
 
 *.log
 npm-debug.log*
+*.pem
 
 .vscode/*
 !.vscode/extensions.json
 .idea/
 .DS_Store
 Thumbs.db
+
+# TypeScript / Next.js
+*.tsbuildinfo
+next-env.d.ts
