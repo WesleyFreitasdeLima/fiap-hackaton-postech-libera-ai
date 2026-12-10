@@ -9,6 +9,7 @@ import { AuthService } from './auth.service';
 import { JwtAuthGuard } from './guards/jwt-auth.guard';
 import { RolesGuard } from './guards/roles.guard';
 import { JwtStrategy } from './strategies/jwt.strategy';
+import { DefaultUsersSeed } from '../../database/seeds/default-users.seed';
 
 const DEFAULT_JWT_EXPIRATION = '1d';
 const JWT_STRATEGY_NAME = 'jwt';
@@ -40,7 +41,13 @@ const JWT_STRATEGY_NAME = 'jwt';
   controllers: [AuthController],
 
   // JwtStrategy must be listed here so NestJS instantiates and registers it with Passport
-  providers: [AuthService, JwtStrategy, JwtAuthGuard, RolesGuard],
+  providers: [
+    AuthService,
+    JwtStrategy,
+    JwtAuthGuard,
+    RolesGuard,
+    DefaultUsersSeed,
+  ],
 
   // Export guards so other feature modules can protect their routes without redefining auth logic
   exports: [JwtModule, PassportModule, JwtAuthGuard, RolesGuard],
