@@ -5,9 +5,6 @@ import type { FormEvent } from "react";
 
 const styles = {
   page: "min-h-screen bg-page font-sans text-text-primary",
-  header: "border-b border-border-header bg-surface/80",
-  headerContent: "mx-auto flex max-w-6xl items-center px-6 py-6 sm:px-10",
-  brand: "text-xl font-bold tracking-tight text-text-brand",
   main: "mx-auto flex max-w-6xl justify-center px-6 py-16 sm:px-10 sm:py-24",
   card: "w-full max-w-md rounded-2xl border border-border-card bg-surface p-6 shadow-sm sm:p-10",
   eyebrow: "text-xs font-bold uppercase tracking-[0.2em] text-text-accent",
@@ -31,12 +28,6 @@ export default function Login() {
 
   return (
     <div className={styles.page}>
-      <header className={styles.header}>
-        <div className={styles.headerContent}>
-          <span className={styles.brand}>CredLink</span>
-        </div>
-      </header>
-
       <main className={styles.main}>
         <section className={styles.card} aria-labelledby="login-title">
           <p className={styles.eyebrow}>Bem-vindo ao CredLink</p>
