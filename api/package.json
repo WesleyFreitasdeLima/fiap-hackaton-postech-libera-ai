@@ -19,9 +19,9 @@
     "migration:generate": "npm run typeorm -- migration:generate",
     "migration:run": "npm run typeorm -- migration:run",
     "migration:revert": "npm run typeorm -- migration:revert",
-    "docker:db": "docker compose -f ../docker-compose.yml up -d postgres",
-    "docker:up": "docker compose -f ../docker-compose.yml up --build",
-    "docker:down": "docker compose -f ../docker-compose.yml down"
+    "docker:db": "docker compose -f ./docker-compose.yml up -d postgres",
+    "docker:up": "docker compose -f ./docker-compose.yml up --build",
+    "docker:down": "docker compose -f ./docker-compose.yml down"
   },
   "dependencies": {
     "@nestjs/common": "^12.0.1",
