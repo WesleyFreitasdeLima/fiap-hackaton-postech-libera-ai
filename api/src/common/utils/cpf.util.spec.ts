@@ -1,4 +1,4 @@
-import { isValidCpf, sanitizeCpf } from './cpf.util';
+import { isValidCpf, maskCpf, sanitizeCpf } from './cpf.util';
 
 describe('CPF Utility', () => {
   describe('sanitizeCpf', () => {
@@ -39,6 +39,20 @@ describe('CPF Utility', () => {
       expect(isValidCpf('')).toBe(false);
       expect(isValidCpf(null)).toBe(false);
       expect(isValidCpf(undefined)).toBe(false);
+    });
+  });
+
+  describe('maskCpf', () => {
+    it('should mask a clean 11-digit CPF in LGPD format', () => {
+      expect(maskCpf('52998224725')).toBe('***.982.247-**');
+    });
+
+    it('should mask a formatted CPF with dots and hyphen', () => {
+      expect(maskCpf('529.982.247-25')).toBe('***.982.247-**');
+    });
+
+    it('should return a fully masked fallback when input length is invalid', () => {
+      expect(maskCpf('12345')).toBe('***.***.***-**');
     });
   });
 });

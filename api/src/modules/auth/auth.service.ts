@@ -7,7 +7,7 @@ import { JwtService } from '@nestjs/jwt';
 import { InjectRepository } from '@nestjs/typeorm';
 import * as bcrypt from 'bcrypt';
 import { Repository } from 'typeorm';
-import { sanitizeCpf } from '../../common/utils/cpf.util';
+import { maskCpf, sanitizeCpf } from '../../common/utils/cpf.util';
 import { User } from '../users/entities/user.entity';
 import { UserRole } from '../users/enums/user-role.enum';
 import { LoginDto } from './dto/login.dto';
@@ -92,7 +92,13 @@ export class AuthService {
 
     return {
       accessToken,
-      user: { id, name, email, cpf, role },
+      user: {
+        id,
+        name,
+        email,
+        cpf: maskCpf(cpf),
+        role,
+      },
     };
   }
 }

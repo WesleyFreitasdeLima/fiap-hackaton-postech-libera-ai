@@ -20,6 +20,33 @@ const MIN_REMAINDER_FOR_SUBTRACTION = 2;
 const EXACTLY_ELEVEN_DIGITS_PATTERN = /^\d{11}$/;
 const ALL_IDENTICAL_DIGITS_PATTERN = /^(\d)\1{10}$/;
 
+const CPF_EXPECTED_LENGTH = 11;
+const CPF_MIDDLE_FIRST_START = 3;
+const CPF_MIDDLE_FIRST_END = 6;
+const CPF_MIDDLE_SECOND_START = 6;
+const CPF_MIDDLE_SECOND_END = 9;
+const FALLBACK_MASKED_CPF = '***.***.***-**';
+
+// Mask CPF following the LGPD standard format (***.XXX.XXX-**)
+export function maskCpf(cpf: string): string {
+  const sanitizedCpf = sanitizeCpf(cpf);
+
+  if (sanitizedCpf.length !== CPF_EXPECTED_LENGTH) {
+    return FALLBACK_MASKED_CPF;
+  }
+
+  const firstVisibleBlock = sanitizedCpf.slice(
+    CPF_MIDDLE_FIRST_START,
+    CPF_MIDDLE_FIRST_END,
+  );
+  const secondVisibleBlock = sanitizedCpf.slice(
+    CPF_MIDDLE_SECOND_START,
+    CPF_MIDDLE_SECOND_END,
+  );
+
+  return `***.${firstVisibleBlock}.${secondVisibleBlock}-**`;
+}
+
 // Remove standard CPF mask characters (dots, hyphens, and surrounding spaces)
 export function sanitizeCpf(cpf: string): string {
   return cpf.trim().replace(/[.-]/g, '');

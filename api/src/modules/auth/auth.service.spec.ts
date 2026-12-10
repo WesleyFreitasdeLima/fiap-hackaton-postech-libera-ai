@@ -13,8 +13,9 @@ const MOCK_USER_ID = '550e8400-e29b-41d4-a716-446655440000';
 const MOCK_ACCESS_TOKEN = 'signed-jwt-token';
 const VALID_PASSWORD = 'Password123';
 const WRONG_PASSWORD = 'WrongPassword';
-const VALID_CPF_WITH_MASK = '529.982.247-25';
+const VALID_CPF_FORMATTED = '529.982.247-25';
 const VALID_CPF_CLEAN = '52998224725';
+const VALID_CPF_MASKED_LGPD = '***.982.247-**';
 
 describe('AuthService', () => {
   let authService: AuthService;
@@ -59,7 +60,7 @@ describe('AuthService', () => {
   });
 
   describe('register', () => {
-    it('should register a new CLIENTE user, hash the password, and omit passwordHash from the response', async () => {
+    it('should register a new CLIENTE user, hash the password, and return masked CPF without passwordHash', async () => {
       let capturedUserToSave: Partial<User> | undefined;
 
       usersRepositoryMock.exists.mockResolvedValue(false);
@@ -74,7 +75,7 @@ describe('AuthService', () => {
       const response = await authService.register({
         name: ' Maria Silva ',
         email: ' MARIA@Example.com ',
-        cpf: VALID_CPF_WITH_MASK,
+        cpf: VALID_CPF_FORMATTED,
         password: VALID_PASSWORD,
       });
 
@@ -92,7 +93,7 @@ describe('AuthService', () => {
       );
       expect(doesHashMatchPassword).toBe(true);
 
-      // Verify JWT payload and public user response without passwordHash
+      // Verify JWT payload and public user response with LGPD masked CPF and no passwordHash
       expect(jwtServiceMock.signAsync).toHaveBeenCalledWith({
         sub: MOCK_USER_ID,
         email: 'maria@example.com',
@@ -104,7 +105,7 @@ describe('AuthService', () => {
           id: MOCK_USER_ID,
           name: 'Maria Silva',
           email: 'maria@example.com',
-          cpf: VALID_CPF_CLEAN,
+          cpf: VALID_CPF_MASKED_LGPD,
           role: UserRole.CLIENTE,
         },
       });
@@ -117,7 +118,7 @@ describe('AuthService', () => {
         authService.register({
           name: 'Maria Silva',
           email: 'maria@example.com',
-          cpf: VALID_CPF_WITH_MASK,
+          cpf: VALID_CPF_FORMATTED,
           password: VALID_PASSWORD,
         }),
       ).rejects.toThrow(ConflictException);
@@ -127,7 +128,7 @@ describe('AuthService', () => {
   });
 
   describe('login', () => {
-    it('should authenticate a valid user and return an access token', async () => {
+    it('should authenticate a valid user and return an access token with masked CPF', async () => {
       const passwordHash = await bcrypt.hash(
         VALID_PASSWORD,
         BCRYPT_SALT_ROUNDS,
@@ -153,7 +154,7 @@ describe('AuthService', () => {
           id: MOCK_USER_ID,
           name: 'Maria Silva',
           email: 'maria@example.com',
-          cpf: VALID_CPF_CLEAN,
+          cpf: VALID_CPF_MASKED_LGPD,
           role: UserRole.CLIENTE,
         },
       });
