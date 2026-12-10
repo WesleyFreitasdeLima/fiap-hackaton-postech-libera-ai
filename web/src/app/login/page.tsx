@@ -1,6 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import type { FormEvent } from "react";
 
 const styles = {
@@ -16,6 +17,8 @@ const styles = {
   label: "text-sm font-semibold text-text-brand",
   input: "w-full rounded-xl border border-border-card bg-page px-4 py-3 text-text-primary placeholder:text-text-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
   button: "mt-7 w-full cursor-pointer rounded-xl bg-accent-surface px-4 py-3 text-sm font-semibold text-text-brand transition-colors duration-300 hover:bg-accent-surface-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent motion-reduce:transition-none",
+  footer: "mt-6 text-center text-sm text-text-muted",
+  link: "font-semibold text-text-brand underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent",
 };
 
 export default function Login() {
@@ -71,6 +74,12 @@ export default function Login() {
               Entrar
             </button>
           </form>
+          <p className={styles.footer}>
+            Ainda não tem conta?{" "}
+            <Link href="/cadastro" className={styles.link}>
+              Cadastre-se
+            </Link>
+          </p>
         </section>
       </main>
     </div>
