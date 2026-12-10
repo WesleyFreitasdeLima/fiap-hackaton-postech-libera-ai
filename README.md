@@ -9,9 +9,13 @@ A proposta é oferecer uma experiência mais transparente, acessível e organiza
 A plataforma permite criar uma conta, autenticar-se e acessar funcionalidades como:
 
 - **Simulação de crédito:** informar o valor desejado, a modalidade e o prazo, visualizando o valor estimado das parcelas e o custo total antes de realizar uma solicitação.
+
 - **Solicitação de crédito:** preencher as informações necessárias, incluindo finalidade, renda mensal e documentos comprobatórios.
+
 - **Acompanhamento:** consultar o andamento das solicitações, visualizar alterações de status, interagir com analistas e responder a eventuais pendências.
+
 - **Histórico:** consultar o histórico de movimentações e decisões relacionadas às solicitações.
+
 - **Propostas:** avaliar propostas aprovadas, podendo aceitá-las ou recusá-las.
 
 ### Para os analistas de crédito
@@ -39,11 +43,9 @@ Mais do que permitir a solicitação de crédito, o CredLink busca centralizar t
 - **Runtime e Framework:** Node.js + NestJS 12 (TypeScript)
 - **Banco de Dados:** PostgreSQL 16 + TypeORM (com migrations automáticas na inicialização)
 - **Autenticação e Segurança:** Passport JWT, bcrypt, Guards por perfil (RBAC) e mascaramento de dados sensíveis (LGPD)
-- **Validação e Documentação:** `class-validator`, `class-transformer` e Swagger (OpenAPI)
+- **Validação:** `class-validator` e `class-transformer`
 - **Testes e Qualidade:** Jest (ESM), `oxlint` e Prettier
 - **Infraestrutura Local:** Docker e Docker Compose
-
----
 
 ## Estrutura de Pastas (`api/`)
 
@@ -61,7 +63,7 @@ api/
 │   ├── modules/
 │   │   ├── auth/           # Cadastro, login, estratégia JWT, Guards e Decorators de permissão
 │   │   │   ├── decorators/ # @Roles() e @CurrentUser()
-│   │   │   ├── dto/        # DTOs de entrada com validação e anotações Swagger
+│   │   │   ├── dto/        # DTOs de entrada com validação
 │   │   │   ├── guards/     # JwtAuthGuard e RolesGuard
 │   │   │   ├── interfaces/ # Tipagens de payload JWT, resposta e request autenticada
 │   │   │   └── strategies/ # JwtStrategy (valida token e aplica máscara LGPD)
@@ -69,12 +71,10 @@ api/
 │   │   └── users/          # Entidade User e enum UserRole (CLIENTE, ANALISTA)
 │   ├── app.module.ts       # Módulo raiz da aplicação
 │   ├── app.setup.ts        # Configuração global (ValidationPipe, CORS, filtro de exceções)
-│   └── main.ts             # Bootstrap da aplicação e configuração do Swagger
+│   └── main.ts             # Bootstrap da aplicação
 ├── Dockerfile
 └── .env.example
 ```
-
----
 
 ## Como Executar o Projeto Localmente
 
@@ -120,9 +120,7 @@ npm test
 npm run lint
 ```
 
----
-
-### Endpoints iniciais disponíveis
+## Endpoints Iniciais Disponíveis
 
 | Método | Rota             | Acesso      | Descrição                                             |
 | :----- | :--------------- | :---------- | :---------------------------------------------------- |
@@ -130,8 +128,6 @@ npm run lint
 | `POST` | `/auth/register` | Público     | Cadastra um novo usuário com perfil `CLIENTE`         |
 | `POST` | `/auth/login`    | Público     | Autentica usuário e retorna token JWT                 |
 | `GET`  | `/auth/me`       | Autenticado | Retorna os dados do usuário logado com CPF mascarado  |
-
----
 
 ## Usuários de Teste (Seed Automático)
 
@@ -142,12 +138,25 @@ Como o cadastro público cria apenas contas com perfil `CLIENTE`, a aplicação 
 | `ANALISTA` | `analista@liberaai.com` | `00000000191`         | Valor de `SEED_DEFAULT_PASSWORD` |
 | `CLIENTE`  | `cliente@liberaai.com`  | `00000000272`         | Valor de `SEED_DEFAULT_PASSWORD` |
 
----
+## Padrões do Projeto (Guia para o Time)
+
+### Proteção de rotas e controle de acesso por perfil
+
+O `AuthModule` exporta `JwtAuthGuard` e `RolesGuard` para uso nos demais módulos. A ordem dos guards importa: o `JwtAuthGuard` sempre deve vir primeiro para popular o usuário autenticado na requisição.
+
+```typescript
+@Get('exemplo-analista')
+@UseGuards(JwtAuthGuard, RolesGuard)
+@Roles(UserRole.ANALISTA)
+listar(@CurrentUser() usuario: AuthenticatedUser) {
+  // Acessível apenas por usuários autenticados com perfil ANALISTA
+}
+```
 
 ### Validação e tratamento de erros
 
 - Todos os endpoints passam por um `ValidationPipe` global (`whitelist: true`, `forbidNonWhitelisted: true`, `transform: true`).
-- DTOs devem usar `class-validator` e `@ApiProperty()` do Swagger para manter validação e documentação sincronizadas.
+- DTOs devem usar `class-validator` para garantir validação consistente na entrada das rotas.
 - Exceções são padronizadas pelo `HttpExceptionFilter` global.
 
 ### Proteção de dados pessoais (LGPD)
@@ -163,3 +172,13 @@ Os commits do backend seguem o prefixo de escopo + tipo:
 - `api/fix:` correções de bugs
 - `api/chore:` configurações, scripts e manutenção
 - `api/build:` Docker e build
+
+## Decisões Arquiteturais (ADRs)
+
+As principais decisões técnicas da base do projeto estão documentadas em `docs/adr/`:
+
+| ADR                                                                | Decisão                                                  | Status |
+| :----------------------------------------------------------------- | :------------------------------------------------------- | :----- |
+| [ADR 001](./docs/adr/001-stack-backend-e-banco-relacional.md)      | Escolha de NestJS, PostgreSQL e TypeORM para o Backend   | Aceita |
+| [ADR 002](./docs/adr/002-autenticacao-jwt-e-controle-de-acesso.md) | Autenticação com JWT e Controle de Acesso por Perfil     | Aceita |
+| [ADR 003](./docs/adr/003-protecao-dados-lgpd-e-validacao-cpf.md)   | Validação de CPF e Mascaramento de Dados Pessoais (LGPD) | Aceita |
