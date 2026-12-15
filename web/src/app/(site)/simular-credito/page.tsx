@@ -1,0 +1,184 @@
+"use client";
+
+import Link from "next/link";
+import { useState } from "react";
+import type { FormEvent } from "react";
+
+const styles = {
+  main: "mx-auto max-w-6xl px-6 py-16 sm:px-10 sm:py-20",
+  back: "text-sm font-semibold text-text-brand underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent",
+  eyebrow: "mt-10 text-xs font-bold uppercase tracking-[0.2em] text-text-accent",
+  title: "mt-5 text-4xl font-semibold tracking-tight text-text-primary sm:text-5xl",
+  description: "mt-4 max-w-xl text-base leading-7 text-text-muted sm:text-lg",
+  columns: "mt-10 grid items-start gap-6 md:grid-cols-2",
+  card: "rounded-2xl border border-border-card bg-surface p-6 shadow-sm sm:p-8",
+  cardTitle: "text-xl font-semibold text-text-brand",
+  cardDescription: "mt-2 text-sm leading-6 text-text-muted",
+  form: "mt-7 space-y-5",
+  field: "flex flex-col gap-2",
+  label: "text-sm font-semibold text-text-brand",
+  input: "w-full rounded-xl border border-border-card bg-page px-4 py-3 text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+  button: "w-full cursor-pointer rounded-xl bg-accent-surface px-4 py-3 text-sm font-semibold text-text-brand transition-colors duration-300 hover:bg-accent-surface-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent motion-reduce:transition-none",
+  disabledButton: "mt-6 w-full cursor-not-allowed rounded-xl border border-border-card bg-page px-4 py-3 text-sm font-semibold text-text-muted opacity-70",
+  result: "mt-7 rounded-xl bg-accent-surface p-5",
+  resultLabel: "text-sm font-semibold text-text-brand",
+  resultValue: "mt-1 text-3xl font-semibold tracking-tight text-text-primary",
+  detail: "flex justify-between gap-4 border-b border-border-card py-4 text-sm",
+};
+
+type Simulation = {
+  installment: number;
+  total: number;
+  installments: number;
+};
+
+const currency = new Intl.NumberFormat("pt-BR", {
+  style: "currency",
+  currency: "BRL",
+});
+
+export default function SimularCredito() {
+  const [simulation, setSimulation] = useState<Simulation | null>(null);
+
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = new FormData(event.currentTarget);
+    const amount = Number(form.get("amount"));
+    const installments = Number(form.get("installments"));
+    const installmentCents = Math.round((amount * 100 * 1.2) / installments);
+
+    setSimulation({
+      installment: installmentCents / 100,
+      total: (installmentCents * installments) / 100,
+      installments,
+    });
+  }
+
+  return (
+    <main className={styles.main}>
+      <Link href="/" className={styles.back}>
+        ← Voltar à home
+      </Link>
+
+      <p className={styles.eyebrow}>Simulação de crédito</p>
+      <h1 className={styles.title}>Planeje seu crédito</h1>
+      <p className={styles.description}>
+        Informe os dados para conhecer o valor das parcelas e o custo total antes
+        de solicitar.
+      </p>
+
+      <div className={styles.columns}>
+        <section className={styles.card} aria-labelledby="simulation-form-title">
+          <h2 id="simulation-form-title" className={styles.cardTitle}>
+            Dados da simulação
+          </h2>
+          <p className={styles.cardDescription}>
+            Escolha as condições que deseja simular.
+          </p>
+
+          <form
+            className={styles.form}
+            onChange={() => setSimulation(null)}
+            onSubmit={handleSubmit}
+          >
+            <div className={styles.field}>
+              <label htmlFor="modality" className={styles.label}>
+                Modalidade
+              </label>
+              <select id="modality" name="modality" className={styles.input} defaultValue="" required>
+                <option value="" disabled>Selecione uma modalidade</option>
+                <option value="pessoal">Crédito pessoal</option>
+                <option value="financiamento">Financiamento</option>
+              </select>
+            </div>
+            <div className={styles.field}>
+              <label htmlFor="amount" className={styles.label}>
+                Valor desejado (R$)
+              </label>
+              <input
+                id="amount"
+                name="amount"
+                type="number"
+                inputMode="decimal"
+                min="100"
+                max="10000000"
+                step="0.01"
+                placeholder="Ex.: 10000,00"
+                className={styles.input}
+                aria-describedby="amount-help"
+                required
+              />
+              <p id="amount-help" className="text-sm text-text-muted">
+                Para esta demonstração, informe um valor entre R$ 100 e R$ 10 milhões.
+              </p>
+            </div>
+            <div className={styles.field}>
+              <label htmlFor="installments" className={styles.label}>
+                Prazo
+              </label>
+              <select id="installments" name="installments" className={styles.input} defaultValue="" required>
+                <option value="" disabled>Selecione o prazo</option>
+                <option value="6">6 meses</option>
+                <option value="12">12 meses</option>
+                <option value="24">24 meses</option>
+                <option value="36">36 meses</option>
+              </select>
+            </div>
+            <button type="submit" className={styles.button}>
+              Simular crédito
+            </button>
+          </form>
+        </section>
+
+        <section className={styles.card} aria-labelledby="simulation-result-title">
+          <h2 id="simulation-result-title" className={styles.cardTitle}>
+            Resultado da simulação
+          </h2>
+          <p className={styles.cardDescription}>
+            Confira os valores antes de seguir com uma solicitação.
+          </p>
+
+          <div aria-live="polite">
+            {simulation ? (
+              <>
+                <div className={styles.result}>
+                  <p className={styles.resultLabel}>Parcela estimada</p>
+                  <p className={styles.resultValue}>
+                    {currency.format(simulation.installment)}
+                  </p>
+                  <p className="mt-2 text-sm text-text-muted">
+                    por mês, em {simulation.installments} parcelas
+                  </p>
+                </div>
+                <div className={styles.detail}>
+                  <span className="text-text-muted">Custo total estimado</span>
+                  <strong className="text-text-brand">{currency.format(simulation.total)}</strong>
+                </div>
+              </>
+            ) : (
+              <div className={styles.result}>
+                <p className={styles.resultLabel}>Sua simulação aparecerá aqui</p>
+                <p className="mt-2 text-sm leading-6 text-text-muted">
+                  Preencha os dados e selecione “Simular crédito” para visualizar
+                  a parcela e o custo total.
+                </p>
+              </div>
+            )}
+          </div>
+
+          <p className="mt-5 text-sm leading-6 text-text-muted">
+            Valores fictícios para demonstração: acréscimo de 20% sobre o valor
+            informado, com parcelas arredondadas. Não representam uma oferta;
+            taxas, encargos e CET reais não estão disponíveis.
+          </p>
+          <button type="button" className={styles.disabledButton} disabled>
+            Solicitar crédito
+          </button>
+          <p className="mt-3 text-center text-sm text-text-muted">
+            Solicitação de crédito disponível em breve.
+          </p>
+        </section>
+      </div>
+    </main>
+  );
+}
