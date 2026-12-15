@@ -114,15 +114,24 @@ export default function SimularCredito() {
             </div>
             <div className={styles.field}>
               <label htmlFor="installments" className={styles.label}>
-                Prazo
+                Quantidade de parcelas
               </label>
-              <select id="installments" name="installments" className={styles.input} defaultValue="" required>
-                <option value="" disabled>Selecione o prazo</option>
-                <option value="6">6 meses</option>
-                <option value="12">12 meses</option>
-                <option value="24">24 meses</option>
-                <option value="36">36 meses</option>
-              </select>
+              <input
+                id="installments"
+                name="installments"
+                type="number"
+                inputMode="numeric"
+                min="1"
+                max="36"
+                step="1"
+                placeholder="Ex.: 12"
+                className={styles.input}
+                aria-describedby="installments-help"
+                required
+              />
+              <p id="installments-help" className="text-sm text-text-muted">
+                Informe uma quantidade entre 1 e 36 parcelas mensais.
+              </p>
             </div>
             <button type="submit" className={styles.button}>
               Simular crédito
@@ -147,7 +156,8 @@ export default function SimularCredito() {
                     {currency.format(simulation.installment)}
                   </p>
                   <p className="mt-2 text-sm text-text-muted">
-                    por mês, em {simulation.installments} parcelas
+                    por mês, em {simulation.installments}{" "}
+                    {simulation.installments === 1 ? "parcela" : "parcelas"}
                   </p>
                 </div>
                 <div className={styles.detail}>
