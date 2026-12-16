@@ -4,6 +4,11 @@ import Link from "next/link";
 import { useState } from "react";
 import type { FormEvent } from "react";
 
+const modalities = [
+  { value: "pessoal", label: "Crédito pessoal", interestRate: 20 },
+  { value: "financiamento", label: "Financiamento", interestRate: 15 },
+];
+
 const styles = {
   main: "mx-auto max-w-6xl px-6 py-16 sm:px-10 sm:py-20",
   back: "text-sm font-semibold text-text-brand underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent",
@@ -30,6 +35,7 @@ type Simulation = {
   installment: number;
   total: number;
   installments: number;
+  interestRate: number;
 };
 
 const currency = new Intl.NumberFormat("pt-BR", {
@@ -39,18 +45,31 @@ const currency = new Intl.NumberFormat("pt-BR", {
 
 export default function SimularCredito() {
   const [simulation, setSimulation] = useState<Simulation | null>(null);
+  const [error, setError] = useState("");
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
     const amount = Number(form.get("amount"));
     const installments = Number(form.get("installments"));
-    const installmentCents = Math.round((amount * 100 * 1.2) / installments);
+    const modality = modalities.find((item) => item.value === form.get("modality"));
 
+    if (!modality) {
+      setSimulation(null);
+      setError("Selecione uma modalidade válida para simular.");
+      return;
+    }
+
+    const installmentCents = Math.round(
+      (amount * 100 * (1 + modality.interestRate / 100)) / installments,
+    );
+
+    setError("");
     setSimulation({
       installment: installmentCents / 100,
       total: (installmentCents * installments) / 100,
       installments,
+      interestRate: modality.interestRate,
     });
   }
 
@@ -78,7 +97,10 @@ export default function SimularCredito() {
 
           <form
             className={styles.form}
-            onChange={() => setSimulation(null)}
+            onChange={() => {
+              setSimulation(null);
+              setError("");
+            }}
             onSubmit={handleSubmit}
           >
             <div className={styles.field}>
@@ -87,8 +109,11 @@ export default function SimularCredito() {
               </label>
               <select id="modality" name="modality" className={styles.input} defaultValue="" required>
                 <option value="" disabled>Selecione uma modalidade</option>
-                <option value="pessoal">Crédito pessoal</option>
-                <option value="financiamento">Financiamento</option>
+                {modalities.map((modality) => (
+                  <option key={modality.value} value={modality.value}>
+                    {modality.label}
+                  </option>
+                ))}
               </select>
             </div>
             <div className={styles.field}>
@@ -136,6 +161,7 @@ export default function SimularCredito() {
             <button type="submit" className={styles.button}>
               Simular crédito
             </button>
+            {error && <p role="alert" className="text-sm text-text-primary">{error}</p>}
           </form>
         </section>
 
@@ -161,6 +187,10 @@ export default function SimularCredito() {
                   </p>
                 </div>
                 <div className={styles.detail}>
+                  <span className="text-text-muted">Taxa fictícia total</span>
+                  <strong className="text-text-brand">{simulation.interestRate}%</strong>
+                </div>
+                <div className={styles.detail}>
                   <span className="text-text-muted">Custo total estimado</span>
                   <strong className="text-text-brand">{currency.format(simulation.total)}</strong>
                 </div>
@@ -177,9 +207,10 @@ export default function SimularCredito() {
           </div>
 
           <p className="mt-5 text-sm leading-6 text-text-muted">
-            Valores fictícios para demonstração: acréscimo de 20% sobre o valor
-            informado, com parcelas arredondadas. Não representam uma oferta;
-            taxas, encargos e CET reais não estão disponíveis.
+            Valores fictícios para demonstração: a taxa da modalidade é aplicada
+            uma única vez sobre o valor informado, com parcelas arredondadas.
+            Não representam uma oferta; taxas, encargos e CET reais não estão
+            disponíveis.
           </p>
           <button type="button" className={styles.disabledButton} disabled>
             Solicitar crédito
