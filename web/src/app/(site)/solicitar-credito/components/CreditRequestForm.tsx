@@ -101,8 +101,13 @@ export default function CreditRequestForm({ modalities }: CreditRequestFormProps
             step="0.01"
             placeholder="Ex.: 5000,00"
             className={styles.input}
+            aria-describedby="monthly-income-help"
             required
           />
+          <p id="monthly-income-help" className="text-sm leading-6 text-amber-700 dark:text-amber-300">
+            A parcela não deve comprometer mais de 30% da sua renda mensal.
+            Este aviso não impede a solicitação, mas o analista será informado sobre o comprometimento da sua renda.
+          </p>
         </div>
         <div className={styles.field}>
           <label htmlFor="purpose" className={styles.label}>Finalidade</label>
