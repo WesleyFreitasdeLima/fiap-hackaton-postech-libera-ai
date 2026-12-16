@@ -1,7 +1,10 @@
+import Link from "next/link";
+
 const styles = {
   card: "rounded-2xl border border-border-card bg-surface p-6 shadow-sm sm:p-8",
   cardTitle: "text-xl font-semibold text-text-brand",
   cardDescription: "mt-2 text-sm leading-6 text-text-muted",
+  button: "mt-6 block w-full rounded-xl bg-accent-surface px-4 py-3 text-center text-sm font-semibold text-text-brand transition-colors duration-300 hover:bg-accent-surface-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent motion-reduce:transition-none",
   disabledButton: "mt-6 w-full cursor-not-allowed rounded-xl border border-border-card bg-page px-4 py-3 text-sm font-semibold text-text-muted opacity-70",
   result: "mt-7 rounded-xl bg-accent-surface p-5",
   resultLabel: "text-sm font-semibold text-text-brand",
@@ -99,9 +102,15 @@ export default function SimulationResult({ simulation }: { simulation: Simulatio
         )}
       </div>
 
-      <button type="button" className={styles.disabledButton} disabled>
-        Solicitar crédito
-      </button>
+      {simulation ? (
+        <Link href="/solicitar-credito" className={styles.button}>
+          Solicitar crédito
+        </Link>
+      ) : (
+        <button type="button" className={styles.disabledButton} disabled>
+          Solicitar crédito
+        </button>
+      )}
     </section>
   );
 }
