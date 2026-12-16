@@ -1,10 +1,6 @@
 import Link from "next/link";
+import { modalities } from "@/data/creditModalities";
 import CreditRequestForm from "./components/CreditRequestForm";
-
-const modalities = [
-  { value: "pessoal", label: "Crédito pessoal" },
-  { value: "financiamento", label: "Financiamento" },
-];
 
 const styles = {
   main: "mx-auto max-w-6xl px-6 py-16 sm:px-10 sm:py-20",
