@@ -38,6 +38,7 @@ type Simulation = {
   installments: number;
   interestRate: number;
   interest: number;
+  exceedsIncomeLimit: boolean;
 };
 
 const currency = new Intl.NumberFormat("pt-BR", {
@@ -53,6 +54,7 @@ export default function SimularCredito() {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
     const amount = Number(form.get("amount"));
+    const monthlyIncome = Number(form.get("monthlyIncome"));
     const installments = Number(form.get("installments"));
     const modality = modalities.find((item) => item.value === form.get("modality"));
 
@@ -75,6 +77,7 @@ export default function SimularCredito() {
       installments,
       interestRate: modality.interestRate,
       interest: (totalCents - Math.round(amount * 100)) / 100,
+      exceedsIncomeLimit: installmentCents * 10 > Math.round(monthlyIncome * 100) * 3,
     });
   }
 
@@ -143,6 +146,22 @@ export default function SimularCredito() {
               </p>
             </div>
             <div className={styles.field}>
+              <label htmlFor="monthlyIncome" className={styles.label}>
+                Renda mensal (R$)
+              </label>
+              <input
+                id="monthlyIncome"
+                name="monthlyIncome"
+                type="number"
+                inputMode="decimal"
+                min="0.01"
+                step="0.01"
+                placeholder="Ex.: 5000,00"
+                className={styles.input}
+                required
+              />
+            </div>
+            <div className={styles.field}>
               <label htmlFor="installments" className={styles.label}>
                 Quantidade de parcelas
               </label>
@@ -206,6 +225,30 @@ export default function SimularCredito() {
                 <div className={styles.detail}>
                   <span className="text-text-muted">Custo total estimado</span>
                   <strong className="text-text-brand">{currency.format(simulation.total)}</strong>
+                </div>
+                <div className={`mt-6 rounded-xl border p-4 ${
+                  simulation.exceedsIncomeLimit
+                    ? "border-amber-600 dark:border-amber-400"
+                    : "border-emerald-600 dark:border-emerald-400"
+                }`}>
+                  <p className="flex items-start gap-2 text-sm font-semibold text-text-primary">
+                    <span
+                      aria-hidden="true"
+                      className={simulation.exceedsIncomeLimit
+                        ? "text-amber-700 dark:text-amber-400"
+                        : "text-emerald-700 dark:text-emerald-400"}
+                    >
+                      {simulation.exceedsIncomeLimit ? "⚠" : "✓"}
+                    </span>
+                    {simulation.exceedsIncomeLimit
+                      ? "Comprometimento de renda acima do limite"
+                      : "Comprometimento de renda dentro do limite"}
+                  </p>
+                  <p className="mt-2 text-sm leading-6 text-text-muted">
+                    {simulation.exceedsIncomeLimit
+                      ? "O valor da parcela ultrapassa 30% da sua renda mensal. Esse aviso não impede uma solicitação de crédito."
+                      : "O valor da parcela está dentro do limite de 30% da sua renda mensal."}
+                  </p>
                 </div>
               </>
             ) : (
