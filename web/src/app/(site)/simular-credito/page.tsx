@@ -32,10 +32,12 @@ const styles = {
 };
 
 type Simulation = {
+  amount: number;
   installment: number;
   total: number;
   installments: number;
   interestRate: number;
+  interest: number;
 };
 
 const currency = new Intl.NumberFormat("pt-BR", {
@@ -63,13 +65,16 @@ export default function SimularCredito() {
     const installmentCents = Math.round(
       (amount * 100 * (1 + modality.interestRate / 100)) / installments,
     );
+    const totalCents = installmentCents * installments;
 
     setError("");
     setSimulation({
+      amount,
       installment: installmentCents / 100,
-      total: (installmentCents * installments) / 100,
+      total: totalCents / 100,
       installments,
       interestRate: modality.interestRate,
+      interest: (totalCents - Math.round(amount * 100)) / 100,
     });
   }
 
@@ -187,8 +192,16 @@ export default function SimularCredito() {
                   </p>
                 </div>
                 <div className={styles.detail}>
-                  <span className="text-text-muted">Taxa fictícia total</span>
+                  <span className="text-text-muted">Valor desejado</span>
+                  <strong className="text-text-brand">{currency.format(simulation.amount)}</strong>
+                </div>
+                <div className={styles.detail}>
+                  <span className="text-text-muted">Taxa mensal</span>
                   <strong className="text-text-brand">{simulation.interestRate}%</strong>
+                </div>
+                <div className={styles.detail}>
+                  <span className="text-text-muted">Total de juros estimado</span>
+                  <strong className="text-text-brand">{currency.format(simulation.interest)}</strong>
                 </div>
                 <div className={styles.detail}>
                   <span className="text-text-muted">Custo total estimado</span>
@@ -206,18 +219,10 @@ export default function SimularCredito() {
             )}
           </div>
 
-          <p className="mt-5 text-sm leading-6 text-text-muted">
-            Valores fictícios para demonstração: a taxa da modalidade é aplicada
-            uma única vez sobre o valor informado, com parcelas arredondadas.
-            Não representam uma oferta; taxas, encargos e CET reais não estão
-            disponíveis.
-          </p>
           <button type="button" className={styles.disabledButton} disabled>
             Solicitar crédito
           </button>
-          <p className="mt-3 text-center text-sm text-text-muted">
-            Solicitação de crédito disponível em breve.
-          </p>
+
         </section>
       </div>
     </main>
