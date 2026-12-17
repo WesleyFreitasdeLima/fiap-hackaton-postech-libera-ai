@@ -4,6 +4,7 @@ import { creditRequests } from "@/data/creditRequests";
 import { modalities } from "@/data/creditModalities";
 import CreditRequestDetails from "./components/CreditRequestDetails";
 import RequestComments from "./components/RequestComments";
+import RequestPending from "./components/RequestPending";
 
 const styles = {
   main: "mx-auto max-w-6xl px-6 py-16 sm:px-10 sm:py-20",
@@ -37,6 +38,7 @@ export default async function DetalhesSolicitacao({
       <h1 className={styles.title}>Detalhes da solicitação</h1>
       <section className={styles.layout} aria-label="Informações da solicitação">
         <CreditRequestDetails key={`details-${request.id}`} request={request} modalityLabel={modality.label} />
+        <RequestPending key={`pending-${request.id}`} pendingDocument={request.pendingDocument} status={request.status} />
       </section>
       <div className={styles.comments}>
         <RequestComments key={`comments-${request.id}`} />
