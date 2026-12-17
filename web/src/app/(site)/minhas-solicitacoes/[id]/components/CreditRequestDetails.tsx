@@ -43,8 +43,6 @@ type Props = {
 export default function CreditRequestDetails({ request, modalityLabel }: Props) {
   const [now, setNow] = useState<number | null>(null);
   const [decision, setDecision] = useState<"aceita" | "recusada" | null>(null);
-  const [cancelled, setCancelled] = useState(false);
-  const [confirmCancel, setConfirmCancel] = useState(false);
   const [notice, setNotice] = useState("");
 
   useEffect(() => {
@@ -61,29 +59,25 @@ export default function CreditRequestDetails({ request, modalityLabel }: Props) 
   const deadline = approvedAt !== null ? approvedAt + proposalValidityMs : null;
   const finalized = isFinalizedRequest(request.status);
   const expired = !finalized && deadline !== null && now !== null && now >= deadline && decision === null;
-  const status = cancelled
-    ? "Cancelada apenas nesta tela"
-    : decision === "aceita"
-      ? "Proposta aceita apenas nesta tela"
-      : decision === "recusada"
-        ? "Proposta recusada apenas nesta tela"
-        : expired
-          ? "Prazo da proposta expirado"
-          : request.status;
+  const status = decision === "aceita"
+    ? "Proposta aceita apenas nesta tela"
+    : decision === "recusada"
+      ? "Proposta recusada apenas nesta tela"
+      : expired
+        ? "Prazo da proposta expirado"
+        : request.status;
   const canDecide = approvedAt !== null && deadline !== null && now !== null
-    && now >= approvedAt && !expired && !decision && !cancelled && !finalized;
-  const canCancel = !cancelled && !finalized;
+    && now >= approvedAt && !expired && !decision && !finalized;
 
   function decideProposal(nextDecision: "aceita" | "recusada") {
     if (approvedAt === null || deadline === null || Date.now() < approvedAt
-      || Date.now() >= deadline || cancelled || decision || finalized) {
+      || Date.now() >= deadline || decision || finalized) {
       setNow(Date.now());
       setNotice("A proposta não está disponível para resposta.");
       return;
     }
 
     setDecision(nextDecision);
-    setConfirmCancel(false);
     setNotice("");
   }
 
@@ -95,14 +89,7 @@ export default function CreditRequestDetails({ request, modalityLabel }: Props) 
             request={request}
             modalityLabel={modalityLabel}
             status={status}
-            canCancel={canCancel}
-            confirmCancel={confirmCancel}
-            onChangeConfirmCancel={setConfirmCancel}
-            onCancel={() => {
-              setCancelled(true);
-              setConfirmCancel(false);
-              setNotice("");
-            }}
+            canCancel={!finalized}
           />
 
           <section className={styles.card} aria-labelledby="request-history">
@@ -127,7 +114,7 @@ export default function CreditRequestDetails({ request, modalityLabel }: Props) 
                 <div className={styles.row}><dt className={styles.label}>Válida até</dt><dd className={styles.value}>{deadlineFormat.format(new Date(deadline))} (horário de Brasília)</dd></div>
               </dl>
               <p className={styles.description}>
-                {cancelled ? "Cancelamento não enviado." : decision ? "Resposta não enviada." : expired ? "Prazo encerrado; o cancelamento automático ainda não está integrado." : "A proposta expira 7 dias após a aprovação."}
+                {decision ? "Resposta não enviada." : expired ? "Prazo encerrado; o cancelamento automático ainda não está integrado." : "A proposta expira 7 dias após a aprovação."}
               </p>
               <div className={styles.actions}>
                 <button type="button" className={styles.button} disabled={!canDecide} onClick={() => decideProposal("aceita")}>Aceitar proposta</button>

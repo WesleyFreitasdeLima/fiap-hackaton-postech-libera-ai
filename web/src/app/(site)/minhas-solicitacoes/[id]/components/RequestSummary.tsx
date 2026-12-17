@@ -8,10 +8,8 @@ const styles = {
   label: "text-text-muted",
   value: "font-semibold text-text-brand",
   status: "mt-4 inline-block rounded-full bg-accent-surface px-3 py-1 text-sm font-semibold text-text-brand",
-  button: "cursor-pointer rounded-xl bg-accent-surface px-4 py-3 text-sm font-semibold text-text-brand transition-colors duration-300 hover:bg-accent-surface-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none",
   secondaryButton: "cursor-pointer rounded-xl border border-border-card px-4 py-3 text-sm font-semibold text-text-brand transition-colors duration-300 hover:bg-accent-surface focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none",
   actions: "mt-5 flex flex-wrap gap-3",
-  notice: "mt-4 rounded-xl border border-border-card bg-page p-4 text-sm leading-6 text-text-primary",
 };
 
 const currency = new Intl.NumberFormat("pt-BR", {
@@ -25,9 +23,6 @@ type Props = {
   modalityLabel: string;
   status: string;
   canCancel: boolean;
-  confirmCancel: boolean;
-  onChangeConfirmCancel: (confirm: boolean) => void;
-  onCancel: () => void;
 };
 
 export default function RequestSummary({
@@ -35,9 +30,6 @@ export default function RequestSummary({
   modalityLabel,
   status,
   canCancel,
-  confirmCancel,
-  onChangeConfirmCancel,
-  onCancel,
 }: Props) {
   return (
     <section className={styles.card} aria-labelledby="request-summary">
@@ -52,19 +44,9 @@ export default function RequestSummary({
         <div className={styles.row}><dt className={styles.label}>Finalidade</dt><dd className={styles.value}>{request.purpose}</dd></div>
       </dl>
       {canCancel && (
-        confirmCancel ? (
-          <div className={styles.notice}>
-            <p>Deseja cancelar esta solicitação?</p>
-            <div className={styles.actions}>
-              <button type="button" className={styles.secondaryButton} onClick={onCancel}>Confirmar cancelamento</button>
-              <button type="button" className={styles.button} onClick={() => onChangeConfirmCancel(false)}>Voltar</button>
-            </div>
-          </div>
-        ) : (
-          <div className={styles.actions}>
-            <button type="button" className={styles.secondaryButton} onClick={() => onChangeConfirmCancel(true)}>Cancelar solicitação</button>
-          </div>
-        )
+        <div className={styles.actions}>
+          <button type="button" className={styles.secondaryButton}>Cancelar solicitação</button>
+        </div>
       )}
     </section>
   );
