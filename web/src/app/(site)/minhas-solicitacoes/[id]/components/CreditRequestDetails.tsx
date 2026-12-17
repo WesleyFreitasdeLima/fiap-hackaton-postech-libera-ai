@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
+import { isFinalizedRequest } from "@/data/creditRequests";
 import type { CreditRequest } from "@/data/creditRequests";
 
 const styles = {
@@ -69,7 +70,8 @@ export default function CreditRequestDetails({ request, modalityLabel }: Props) 
 
   const approvedAt = request.proposal ? new Date(request.proposal.approvedAt).getTime() : null;
   const deadline = approvedAt !== null ? approvedAt + proposalValidityMs : null;
-  const expired = deadline !== null && now !== null && now >= deadline && decision === null;
+  const finalized = isFinalizedRequest(request.status);
+  const expired = !finalized && deadline !== null && now !== null && now >= deadline && decision === null;
   const status = cancelled
     ? "Cancelada"
     : decision === "aceita"
@@ -80,12 +82,12 @@ export default function CreditRequestDetails({ request, modalityLabel }: Props) 
           ? "Prazo da proposta expirado"
           : request.status;
   const canDecide = approvedAt !== null && deadline !== null && now !== null
-    && now >= approvedAt && !expired && !decision && !cancelled;
-  const canCancel = !cancelled;
+    && now >= approvedAt && !expired && !decision && !cancelled && !finalized;
+  const canCancel = !cancelled && !finalized;
 
   function decideProposal(nextDecision: "aceita" | "recusada") {
     if (approvedAt === null || deadline === null || Date.now() < approvedAt
-      || Date.now() >= deadline || cancelled || decision) {
+      || Date.now() >= deadline || cancelled || decision || finalized) {
       setNow(Date.now());
       setNotice("A proposta não está disponível para resposta.");
       return;
@@ -201,8 +203,10 @@ export default function CreditRequestDetails({ request, modalityLabel }: Props) 
                 </p>
                 {pendingAnswered ? (
                   <p className={styles.notice}>Resposta não enviada; nenhum documento foi salvo.</p>
-                ) : cancelled ? (
-                  <p className={styles.description}>Cancelamento não enviado.</p>
+                ) : cancelled || finalized ? (
+                  <p className={styles.description}>
+                    {cancelled ? "Cancelamento não enviado." : "Solicitação finalizada."}
+                  </p>
                 ) : (
                   <form className={styles.form} onSubmit={answerPending}>
                     <div className={styles.field}>

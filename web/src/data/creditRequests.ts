@@ -17,6 +17,10 @@ export type CreditRequest = {
   };
 };
 
+export function isFinalizedRequest(status: string) {
+  return ["Contratada", "Reprovada", "Cancelada"].includes(status);
+}
+
 export const creditRequests: CreditRequest[] = [
   {
     id: "CL-0001",
@@ -56,17 +60,45 @@ export const creditRequests: CreditRequest[] = [
     },
   },
   {
-    id: "CL-0003",
+    id: "CL-0004",
     modality: "pessoal",
-    amount: 5000,
-    installments: 10,
-    date: "2026-09-10",
-    status: "Em andamento",
+    amount: 8000,
+    installments: 12,
+    date: "2026-08-03",
+    status: "Contratada",
     purpose: "Despesas pessoais",
     maskedIncome: "R$ ••••,••",
     history: [
-      { date: "2026-09-10", description: "Solicitação recebida." },
-      { date: "2026-09-12", description: "Solicitação em andamento." },
+      { date: "2026-08-03", description: "Solicitação recebida." },
+      { date: "2026-08-10", description: "Crédito contratado." },
+    ],
+  },
+  {
+    id: "CL-0005",
+    modality: "financiamento",
+    amount: 30000,
+    installments: 36,
+    date: "2026-07-14",
+    status: "Reprovada",
+    purpose: "Aquisição de veículo",
+    maskedIncome: "R$ ••••,••",
+    history: [
+      { date: "2026-07-14", description: "Solicitação recebida." },
+      { date: "2026-07-21", description: "Solicitação reprovada após análise." },
+    ],
+  },
+  {
+    id: "CL-0006",
+    modality: "pessoal",
+    amount: 6000,
+    installments: 12,
+    date: "2026-06-08",
+    status: "Cancelada",
+    purpose: "Reforma residencial",
+    maskedIncome: "R$ ••••,••",
+    history: [
+      { date: "2026-06-08", description: "Solicitação recebida." },
+      { date: "2026-06-10", description: "Solicitação cancelada." },
     ],
   },
 ];
