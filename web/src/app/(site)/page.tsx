@@ -1,10 +1,6 @@
 import Link from "next/link";
 
 const styles = {
-  page: "min-h-screen bg-page font-sans text-text-primary",
-  header: "border-b border-border-header bg-surface/80",
-  headerContent: "mx-auto flex max-w-6xl items-center px-6 py-6 sm:px-10",
-  brand: "text-xl font-bold tracking-tight text-text-brand",
   main: "mx-auto max-w-6xl px-6 py-20 sm:px-10 sm:py-28",
   eyebrow: "text-xs font-bold uppercase tracking-[0.2em] text-text-accent",
   title: "mt-5 text-4xl font-semibold tracking-tight text-text-primary sm:text-5xl",
@@ -25,36 +21,28 @@ const pages = [
 
 export default function Home() {
   return (
-    <div className={styles.page}>
-      <header className={styles.header}>
-        <div className={styles.headerContent}>
-          <span className={styles.brand}>CredLink</span>
-        </div>
-      </header>
+    <main className={styles.main}>
+      <p className={styles.eyebrow}>Seu crédito, mais perto</p>
+      <h1 className={styles.title}>Bem-vindo, Nome do Cliente</h1>
+      <p className={styles.description}>
+        Escolha uma opção para começar ou acompanhar suas solicitações.
+      </p>
 
-      <main className={styles.main}>
-        <p className={styles.eyebrow}>Seu crédito, mais perto</p>
-        <h1 className={styles.title}>Bem-vindo, Nome do Cliente</h1>
-        <p className={styles.description}>
-          Escolha uma opção para começar ou acompanhar suas solicitações.
-        </p>
-
-        <nav className={styles.navigation} aria-label="Navegação principal">
-          {pages.map((page, index) => (
-            <Link key={page.href} href={page.href} className={styles.link}>
-              <span className={styles.linkNumber} aria-hidden="true">
-                0{index + 1}
+      <nav className={styles.navigation} aria-label="Navegação principal">
+        {pages.map((page, index) => (
+          <Link key={page.href} href={page.href} className={styles.link}>
+            <span className={styles.linkNumber} aria-hidden="true">
+              0{index + 1}
+            </span>
+            <span className={styles.linkBottom}>
+              <span className={styles.linkLabel}>{page.label}</span>
+              <span className={styles.linkArrow} aria-hidden="true">
+                →
               </span>
-              <span className={styles.linkBottom}>
-                <span className={styles.linkLabel}>{page.label}</span>
-                <span className={styles.linkArrow} aria-hidden="true">
-                  →
-                </span>
-              </span>
-            </Link>
-          ))}
-        </nav>
-      </main>
-    </div>
+            </span>
+          </Link>
+        ))}
+      </nav>
+    </main>
   );
 }
