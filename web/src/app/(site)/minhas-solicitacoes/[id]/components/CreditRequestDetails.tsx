@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
 import { isFinalizedRequest } from "@/data/creditRequests";
 import type { CreditRequest } from "@/data/creditRequests";
+import RequestSummary from "./RequestSummary";
 
 const styles = {
   column: "space-y-6",
@@ -14,7 +15,6 @@ const styles = {
   row: "flex flex-wrap justify-between gap-x-4 gap-y-1 border-b border-border-card pb-3 text-sm",
   label: "text-text-muted",
   value: "font-semibold text-text-brand",
-  status: "mt-4 inline-block rounded-full bg-accent-surface px-3 py-1 text-sm font-semibold text-text-brand",
   history: "mt-5 space-y-4",
   historyDate: "block text-xs font-semibold text-text-accent",
   historyText: "mt-1 block text-sm text-text-primary",
@@ -112,37 +112,19 @@ export default function CreditRequestDetails({ request, modalityLabel }: Props) 
     <>
       {notice && <p role="status" className={styles.statusNotice}>{notice}</p>}
         <div className={styles.column}>
-          <section className={styles.card} aria-labelledby="request-summary">
-            <h2 id="request-summary" className={styles.title}>Dados da solicitação</h2>
-            <p className={styles.status}>{status}</p>
-            <dl className={styles.details}>
-              <div className={styles.row}><dt className={styles.label}>Modalidade</dt><dd className={styles.value}>{modalityLabel}</dd></div>
-              <div className={styles.row}><dt className={styles.label}>Valor solicitado</dt><dd className={styles.value}>{currency.format(request.amount)}</dd></div>
-              <div className={styles.row}><dt className={styles.label}>Prazo</dt><dd className={styles.value}>{request.installments} parcelas</dd></div>
-              <div className={styles.row}><dt className={styles.label}>Data da solicitação</dt><dd className={styles.value}>{dateFormat.format(new Date(`${request.date}T00:00:00Z`))}</dd></div>
-              <div className={styles.row}><dt className={styles.label}>Renda mensal</dt><dd className={styles.value}>{request.maskedIncome}</dd></div>
-              <div className={styles.row}><dt className={styles.label}>Finalidade</dt><dd className={styles.value}>{request.purpose}</dd></div>
-            </dl>
-            {canCancel && (
-              confirmCancel ? (
-                <div className={styles.notice}>
-                  <p>Deseja cancelar esta solicitação?</p>
-                  <div className={styles.actions}>
-                    <button type="button" className={styles.secondaryButton} onClick={() => {
-                      setCancelled(true);
-                      setConfirmCancel(false);
-                      setNotice("Cancelamento exibido nesta tela, mas não enviado.");
-                    }}>Confirmar cancelamento</button>
-                    <button type="button" className={styles.button} onClick={() => setConfirmCancel(false)}>Voltar</button>
-                  </div>
-                </div>
-              ) : (
-                <div className={styles.actions}>
-                  <button type="button" className={styles.secondaryButton} onClick={() => setConfirmCancel(true)}>Cancelar solicitação</button>
-                </div>
-              )
-            )}
-          </section>
+          <RequestSummary
+            request={request}
+            modalityLabel={modalityLabel}
+            status={status}
+            canCancel={canCancel}
+            confirmCancel={confirmCancel}
+            onChangeConfirmCancel={setConfirmCancel}
+            onCancel={() => {
+              setCancelled(true);
+              setConfirmCancel(false);
+              setNotice("Cancelamento exibido nesta tela, mas não enviado.");
+            }}
+          />
 
           <section className={styles.card} aria-labelledby="request-history">
             <h2 id="request-history" className={styles.title}>Andamento</h2>
