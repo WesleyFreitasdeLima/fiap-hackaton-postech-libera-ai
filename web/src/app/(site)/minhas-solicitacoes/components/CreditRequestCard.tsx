@@ -1,5 +1,6 @@
+import Link from "next/link";
 import { modalities } from "@/data/creditModalities";
-import type { creditRequests } from "@/data/creditRequests";
+import type { CreditRequest } from "@/data/creditRequests";
 
 const styles = {
   card: "group flex h-full w-full cursor-pointer flex-col gap-5 rounded-2xl border border-border-card bg-surface p-6 text-left shadow-sm transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-border-hover hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent motion-reduce:transition-none motion-reduce:hover:translate-y-0",
@@ -21,8 +22,6 @@ const currency = new Intl.NumberFormat("pt-BR", {
 
 const dateFormat = new Intl.DateTimeFormat("pt-BR", { timeZone: "UTC" });
 
-type CreditRequest = (typeof creditRequests)[number];
-
 export default function CreditRequestCard({ request }: { request: CreditRequest }) {
   const modality = modalities.find((item) => item.value === request.modality);
   if (!modality) {
@@ -30,7 +29,7 @@ export default function CreditRequestCard({ request }: { request: CreditRequest 
   }
 
   return (
-    <button type="button" className={styles.card}>
+    <Link href={`/minhas-solicitacoes/${encodeURIComponent(request.id)}`} className={styles.card}>
       <span className={styles.header}>
         <span className={styles.id}>
           {request.id}
@@ -64,6 +63,6 @@ export default function CreditRequestCard({ request }: { request: CreditRequest 
           →
         </span>
       </span>
-    </button>
+    </Link>
   );
 }

@@ -22,8 +22,7 @@ export default function MinhasSolicitacoes() {
       <p className={styles.eyebrow}>Acompanhe seu crédito</p>
       <h1 className={styles.title}>Minhas solicitações</h1>
       <p className={styles.description}>
-        Acompanhe suas solicitações de crédito. Os dados abaixo são fictícios e
-        estão disponíveis apenas para demonstração.
+        Acompanhe suas solicitações de crédito. Dados fictícios.
       </p>
 
       {creditRequests.length === 0 ? (
