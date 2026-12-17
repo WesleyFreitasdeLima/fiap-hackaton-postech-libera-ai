@@ -6,7 +6,6 @@ import { isFinalizedRequest } from "@/data/creditRequests";
 import type { CreditRequest } from "@/data/creditRequests";
 
 const styles = {
-  layout: "mt-10 grid items-start gap-6 lg:grid-cols-2",
   column: "space-y-6",
   card: "rounded-2xl border border-border-card bg-surface p-6 shadow-sm sm:p-8",
   title: "text-xl font-semibold text-text-brand",
@@ -28,8 +27,7 @@ const styles = {
   secondaryButton: "cursor-pointer rounded-xl border border-border-card px-4 py-3 text-sm font-semibold text-text-brand transition-colors duration-300 hover:bg-accent-surface focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none",
   actions: "mt-5 flex flex-wrap gap-3",
   notice: "mt-4 rounded-xl border border-border-card bg-page p-4 text-sm leading-6 text-text-primary",
-  comments: "mt-5 space-y-3",
-  comment: "rounded-xl bg-page p-4 text-sm leading-6 text-text-primary",
+  statusNotice: "rounded-xl border border-border-card bg-page p-4 text-sm leading-6 text-text-primary lg:col-span-2",
 };
 
 const currency = new Intl.NumberFormat("pt-BR", {
@@ -55,7 +53,6 @@ export default function CreditRequestDetails({ request, modalityLabel }: Props) 
   const [cancelled, setCancelled] = useState(false);
   const [confirmCancel, setConfirmCancel] = useState(false);
   const [pendingAnswered, setPendingAnswered] = useState(false);
-  const [comments, setComments] = useState<string[]>([]);
   const [notice, setNotice] = useState("");
 
   useEffect(() => {
@@ -98,19 +95,6 @@ export default function CreditRequestDetails({ request, modalityLabel }: Props) 
     setNotice(`Proposta ${nextDecision} nesta tela. A resposta não foi enviada.`);
   }
 
-  function addComment(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const form = event.currentTarget;
-    const text = String(new FormData(form).get("comment") ?? "").trim();
-    if (!text) {
-      setNotice("Escreva um comentário antes de adicionar.");
-      return;
-    }
-    setComments((previous) => [...previous, text]);
-    form.reset();
-    setNotice("Comentário adicionado nesta tela, mas não enviado ou salvo.");
-  }
-
   function answerPending(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
@@ -126,8 +110,7 @@ export default function CreditRequestDetails({ request, modalityLabel }: Props) 
 
   return (
     <>
-      {notice && <p role="status" className={styles.notice}>{notice}</p>}
-      <div className={styles.layout}>
+      {notice && <p role="status" className={styles.statusNotice}>{notice}</p>}
         <div className={styles.column}>
           <section className={styles.card} aria-labelledby="request-summary">
             <h2 id="request-summary" className={styles.title}>Dados da solicitação</h2>
@@ -193,7 +176,6 @@ export default function CreditRequestDetails({ request, modalityLabel }: Props) 
           )}
         </div>
 
-        <div className={styles.column}>
           <section className={styles.card} aria-labelledby="request-pending">
             <h2 id="request-pending" className={styles.title}>Pendências</h2>
             {request.pendingDocument ? (
@@ -226,25 +208,6 @@ export default function CreditRequestDetails({ request, modalityLabel }: Props) 
               <p className={styles.description}>Nenhuma pendência nesta solicitação.</p>
             )}
           </section>
-
-          <section className={styles.card} aria-labelledby="request-comments">
-            <h2 id="request-comments" className={styles.title}>Comentários</h2>
-            <p className={styles.description}>Comentários não são enviados ou salvos.</p>
-            {comments.length > 0 && (
-              <ul className={styles.comments}>
-                {comments.map((comment, index) => <li key={index} className={styles.comment}>{comment}</li>)}
-              </ul>
-            )}
-            <form className={styles.form} onSubmit={addComment}>
-              <div className={styles.field}>
-                <label htmlFor="comment" className={styles.fieldLabel}>Adicionar comentário</label>
-                <textarea id="comment" name="comment" rows={3} className={styles.input} placeholder="Escreva um comentário" required />
-              </div>
-              <button type="submit" className={styles.button}>Adicionar comentário</button>
-            </form>
-          </section>
-        </div>
-      </div>
     </>
   );
 }

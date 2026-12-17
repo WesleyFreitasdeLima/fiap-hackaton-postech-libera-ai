@@ -3,12 +3,15 @@ import { notFound } from "next/navigation";
 import { creditRequests } from "@/data/creditRequests";
 import { modalities } from "@/data/creditModalities";
 import CreditRequestDetails from "./components/CreditRequestDetails";
+import RequestComments from "./components/RequestComments";
 
 const styles = {
   main: "mx-auto max-w-6xl px-6 py-16 sm:px-10 sm:py-20",
   back: "text-sm font-semibold text-text-brand underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent",
   eyebrow: "mt-10 text-xs font-bold uppercase tracking-[0.2em] text-text-accent",
   title: "mt-5 text-4xl font-semibold tracking-tight text-text-primary sm:text-5xl",
+  layout: "mt-10 grid items-start gap-6 lg:grid-cols-2",
+  comments: "mt-6",
 };
 
 export default async function DetalhesSolicitacao({
@@ -32,7 +35,12 @@ export default async function DetalhesSolicitacao({
       </Link>
       <p className={styles.eyebrow}>Solicitação {request.id}</p>
       <h1 className={styles.title}>Detalhes da solicitação</h1>
-      <CreditRequestDetails key={request.id} request={request} modalityLabel={modality.label} />
+      <section className={styles.layout} aria-label="Informações da solicitação">
+        <CreditRequestDetails key={`details-${request.id}`} request={request} modalityLabel={modality.label} />
+      </section>
+      <div className={styles.comments}>
+        <RequestComments key={`comments-${request.id}`} />
+      </div>
     </main>
   );
 }
