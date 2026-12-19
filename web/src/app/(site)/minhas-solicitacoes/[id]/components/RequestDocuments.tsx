@@ -22,10 +22,10 @@ type Props = {
   status: string;
 };
 
-export default function RequestPending({ submittedDocuments = [], pendingDocument, status }: Props) {
+export default function RequestDocuments({ submittedDocuments = [], pendingDocument, status }: Props) {
   return (
-    <section className={styles.card} aria-labelledby="request-pending">
-      <h2 id="request-pending" className={styles.title}>Documentos</h2>
+    <section className={styles.card} aria-labelledby="request-documents">
+      <h2 id="request-documents" className={styles.title}>Documentos</h2>
 
       <div className={styles.section}>
         <h3 className={styles.sectionTitle}>Documentos enviados</h3>

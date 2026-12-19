@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { creditRequests, isFinalizedRequest } from "@/data/creditRequests";
 import { modalities } from "@/data/creditModalities";
 import RequestComments from "./components/RequestComments";
-import RequestPending from "./components/RequestPending";
+import RequestDocuments from "./components/RequestDocuments";
 import RequestProposal from "./components/RequestProposal";
 import RequestSummary from "./components/RequestSummary";
 
@@ -48,8 +48,8 @@ export default async function DetalhesSolicitacao({
         {request.status === "Aprovada" && request.proposal ? (
           <RequestProposal key={`proposal-${request.id}`} proposal={request.proposal} />
         ) : (
-          <RequestPending
-            key={`pending-${request.id}`}
+          <RequestDocuments
+            key={`documents-${request.id}`}
             submittedDocuments={request.submittedDocuments}
             pendingDocument={request.pendingDocument}
             status={request.status}
