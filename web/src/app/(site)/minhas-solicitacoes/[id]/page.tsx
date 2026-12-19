@@ -48,7 +48,12 @@ export default async function DetalhesSolicitacao({
         {request.status === "Aprovada" && request.proposal ? (
           <RequestProposal key={`proposal-${request.id}`} proposal={request.proposal} />
         ) : (
-          <RequestPending key={`pending-${request.id}`} pendingDocument={request.pendingDocument} status={request.status} />
+          <RequestPending
+            key={`pending-${request.id}`}
+            submittedDocuments={request.submittedDocuments}
+            pendingDocument={request.pendingDocument}
+            status={request.status}
+          />
         )}
       </section>
       <div className={styles.comments}>

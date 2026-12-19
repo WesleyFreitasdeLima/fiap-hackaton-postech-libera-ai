@@ -8,6 +8,7 @@ export type CreditRequest = {
   purpose: string;
   income: number;
   history: { date: string; description: string }[];
+  submittedDocuments?: string[];
   pendingDocument?: string;
   proposal?: {
     amount: number;
@@ -32,6 +33,7 @@ export const creditRequests: CreditRequest[] = [
     status: "Em análise",
     purpose: "Reforma residencial",
     income: 1500,
+    submittedDocuments: ["Documento de identidade"],
     history: [
       { date: "2026-11-18", description: "Solicitação recebida." },
       { date: "2026-11-20", description: "Solicitação em análise." },
@@ -48,6 +50,7 @@ export const creditRequests: CreditRequest[] = [
     status: "Aprovada",
     purpose: "Aquisição de veículo",
     income: 8200,
+    submittedDocuments: ["Documento de identidade", "Comprovante de renda"],
     history: [
       { date: "2026-10-25", description: "Solicitação recebida." },
       { date: "2026-11-01", description: "Solicitação em análise." },
@@ -70,6 +73,7 @@ export const creditRequests: CreditRequest[] = [
     status: "Contratada",
     purpose: "Despesas pessoais",
     income: 4800,
+    submittedDocuments: ["Documento de identidade", "Comprovante de renda"],
     history: [
       { date: "2026-08-03", description: "Solicitação recebida." },
       { date: "2026-08-10", description: "Crédito contratado." },
@@ -84,6 +88,7 @@ export const creditRequests: CreditRequest[] = [
     status: "Reprovada",
     purpose: "Aquisição de veículo",
     income: 7300,
+    submittedDocuments: ["Documento de identidade", "Comprovante de renda"],
     history: [
       { date: "2026-07-14", description: "Solicitação recebida." },
       { date: "2026-07-21", description: "Solicitação reprovada após análise." },
@@ -98,6 +103,7 @@ export const creditRequests: CreditRequest[] = [
     status: "Cancelada",
     purpose: "Reforma residencial",
     income: 3900,
+    submittedDocuments: ["Documento de identidade", "Comprovante de renda"],
     history: [
       { date: "2026-06-08", description: "Solicitação recebida." },
       { date: "2026-06-10", description: "Solicitação cancelada." },
