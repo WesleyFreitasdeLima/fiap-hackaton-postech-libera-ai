@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import type { CreditRequest } from "@/data/creditRequests";
 
 const styles = {
@@ -25,12 +28,28 @@ const deadlineFormat = new Intl.DateTimeFormat("pt-BR", {
 
 type Props = {
   proposal: NonNullable<CreditRequest["proposal"]>;
-  deadline: number;
-  expired: boolean;
-  canDecide: boolean;
 };
 
-export default function RequestProposal({ proposal, deadline, expired, canDecide }: Props) {
+const proposalValidityMs = 7 * 24 * 60 * 60 * 1000;
+
+export default function RequestProposal({ proposal }: Props) {
+  const [now, setNow] = useState<number | null>(null);
+
+  useEffect(() => {
+    const updateTime = () => setNow(Date.now());
+    const initialUpdate = window.setTimeout(updateTime, 0);
+    const timer = window.setInterval(updateTime, 1000);
+    return () => {
+      window.clearTimeout(initialUpdate);
+      window.clearInterval(timer);
+    };
+  }, []);
+
+  const approvedAt = new Date(proposal.approvedAt).getTime();
+  const deadline = approvedAt + proposalValidityMs;
+  const expired = now !== null && now >= deadline;
+  const canDecide = now !== null && now >= approvedAt && !expired;
+
   return (
     <section className={styles.card} aria-labelledby="request-proposal">
       <h2 id="request-proposal" className={styles.title}>Proposta aprovada</h2>
