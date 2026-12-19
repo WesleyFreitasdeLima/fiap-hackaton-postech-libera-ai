@@ -1,4 +1,5 @@
 import Link from "next/link";
+import StatusBadge from "@/components/StatusBadge";
 import { modalities } from "@/data/creditModalities";
 import type { CreditRequest } from "@/data/creditRequests";
 
@@ -6,7 +7,6 @@ const styles = {
   card: "group flex h-full w-full cursor-pointer flex-col gap-5 rounded-2xl border border-border-card bg-surface p-6 text-left shadow-sm transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-border-hover hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent motion-reduce:transition-none motion-reduce:hover:translate-y-0",
   header: "flex w-full flex-wrap items-center justify-between gap-3",
   id: "text-xs font-semibold tracking-widest text-text-subtle",
-  status: "rounded-full bg-accent-surface px-3 py-1 text-xs font-semibold text-text-brand",
   modality: "text-lg font-semibold text-text-brand",
   details: "grid w-full grid-cols-2 gap-4",
   label: "text-sm text-text-muted",
@@ -34,9 +34,7 @@ export default function CreditRequestCard({ request }: { request: CreditRequest 
         <span className={styles.id}>
           {request.id}
         </span>
-        <span className={styles.status}>
-          {request.status}
-        </span>
+        <StatusBadge status={request.status} />
       </span>
       <span className={styles.modality}>
         {modality.label}

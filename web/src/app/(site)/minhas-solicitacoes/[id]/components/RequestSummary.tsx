@@ -1,3 +1,4 @@
+import StatusBadge from "@/components/StatusBadge";
 import type { CreditRequest } from "@/data/creditRequests";
 
 const styles = {
@@ -7,7 +8,7 @@ const styles = {
   row: "flex flex-wrap justify-between gap-x-4 gap-y-1 border-b border-border-card pb-3 text-sm",
   label: "text-text-muted",
   value: "font-semibold text-text-brand",
-  status: "mt-4 inline-block rounded-full bg-accent-surface px-3 py-1 text-sm font-semibold text-text-brand",
+  status: "mt-4",
   secondaryButton: "cursor-pointer rounded-xl border border-border-card px-4 py-3 text-sm font-semibold text-text-brand transition-colors duration-300 hover:bg-accent-surface focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none",
   actions: "mt-5 flex flex-wrap gap-3",
   incomeWarning: "mt-5 rounded-xl border border-amber-600 p-4 dark:border-amber-400",
@@ -49,7 +50,7 @@ export default function RequestSummary({
   return (
     <section className={styles.card} aria-labelledby="request-summary">
       <h2 id="request-summary" className={styles.title}>Dados da solicitação</h2>
-      <p className={styles.status}>{status}</p>
+      <div className={styles.status}><StatusBadge status={status} /></div>
       <dl className={styles.details}>
         <div className={styles.row}><dt className={styles.label}>Modalidade</dt><dd className={styles.value}>{modalityLabel}</dd></div>
         <div className={styles.row}><dt className={styles.label}>Valor solicitado</dt><dd className={styles.value}>{currency.format(request.amount)}</dd></div>
