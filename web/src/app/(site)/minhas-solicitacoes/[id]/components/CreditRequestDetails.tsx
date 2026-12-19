@@ -8,14 +8,8 @@ import RequestSummary from "./RequestSummary";
 
 const styles = {
   column: "space-y-6",
-  card: "rounded-2xl border border-border-card bg-surface p-6 shadow-sm sm:p-8",
-  title: "text-xl font-semibold text-text-brand",
-  history: "mt-5 space-y-4",
-  historyDate: "block text-xs font-semibold text-text-accent",
-  historyText: "mt-1 block text-sm text-text-primary",
 };
 
-const dateFormat = new Intl.DateTimeFormat("pt-BR", { timeZone: "UTC" });
 const proposalValidityMs = 7 * 24 * 60 * 60 * 1000;
 
 type Props = {
@@ -52,18 +46,6 @@ export default function CreditRequestDetails({ request, modalityLabel }: Props) 
         status={status}
         canCancel={!finalized}
       />
-
-      <section className={styles.card} aria-labelledby="request-history">
-        <h2 id="request-history" className={styles.title}>Andamento</h2>
-        <ol className={styles.history}>
-          {request.history.map((item, index) => (
-            <li key={`${item.date}-${index}`}>
-              <time className={styles.historyDate} dateTime={item.date}>{dateFormat.format(new Date(`${item.date}T00:00:00Z`))}</time>
-              <span className={styles.historyText}>{item.description}</span>
-            </li>
-          ))}
-        </ol>
-      </section>
 
       {request.proposal && deadline !== null && (
         <RequestProposal
