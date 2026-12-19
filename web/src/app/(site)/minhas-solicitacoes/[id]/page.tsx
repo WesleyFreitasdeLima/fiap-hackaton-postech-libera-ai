@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { creditRequests } from "@/data/creditRequests";
+import { creditRequests, isFinalizedRequest } from "@/data/creditRequests";
 import { modalities } from "@/data/creditModalities";
-import CreditRequestDetails from "./components/CreditRequestDetails";
 import RequestComments from "./components/RequestComments";
 import RequestPending from "./components/RequestPending";
 import RequestProposal from "./components/RequestProposal";
+import RequestSummary from "./components/RequestSummary";
 
 const styles = {
   main: "mx-auto max-w-6xl px-6 py-16 sm:px-10 sm:py-20",
@@ -38,7 +38,13 @@ export default async function DetalhesSolicitacao({
       <p className={styles.eyebrow}>Solicitação {request.id}</p>
       <h1 className={styles.title}>Detalhes da solicitação</h1>
       <section className={styles.layout} aria-label="Informações da solicitação">
-        <CreditRequestDetails key={`details-${request.id}`} request={request} modalityLabel={modality.label} />
+        <RequestSummary
+          key={`summary-${request.id}`}
+          request={request}
+          modalityLabel={modality.label}
+          status={request.status}
+          canCancel={!isFinalizedRequest(request.status)}
+        />
         {request.status === "Aprovada" && request.proposal ? (
           <RequestProposal key={`proposal-${request.id}`} proposal={request.proposal} />
         ) : (
