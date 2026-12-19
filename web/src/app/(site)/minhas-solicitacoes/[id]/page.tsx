@@ -5,6 +5,7 @@ import { modalities } from "@/data/creditModalities";
 import RequestComments from "./components/RequestComments";
 import RequestDocuments from "./components/RequestDocuments";
 import RequestProposal from "./components/RequestProposal";
+import RequestRejectedProposal from "./components/RequestRejectedProposal";
 import RequestSummary from "./components/RequestSummary";
 
 const styles = {
@@ -56,6 +57,11 @@ export default async function DetalhesSolicitacao({
       {request.status === "Aprovada" && request.proposal && (
         <div className={styles.proposal}>
           <RequestProposal key={`proposal-${request.id}`} proposal={request.proposal} />
+        </div>
+      )}
+      {request.status === "Reprovada" && (
+        <div className={styles.proposal}>
+          <RequestRejectedProposal key={`rejected-proposal-${request.id}`} />
         </div>
       )}
       <div className={styles.comments}>
