@@ -13,6 +13,7 @@ const styles = {
   eyebrow: "mt-10 text-xs font-bold uppercase tracking-[0.2em] text-text-accent",
   title: "mt-5 text-4xl font-semibold tracking-tight text-text-primary sm:text-5xl",
   layout: "mt-10 grid items-start gap-6 lg:grid-cols-2",
+  proposal: "mt-6",
   comments: "mt-6",
 };
 
@@ -45,17 +46,18 @@ export default async function DetalhesSolicitacao({
           status={request.status}
           canCancel={!isFinalizedRequest(request.status)}
         />
-        {request.status === "Aprovada" && request.proposal ? (
-          <RequestProposal key={`proposal-${request.id}`} proposal={request.proposal} />
-        ) : (
-          <RequestDocuments
-            key={`documents-${request.id}`}
-            submittedDocuments={request.submittedDocuments}
-            pendingDocument={request.pendingDocument}
-            status={request.status}
-          />
-        )}
+        <RequestDocuments
+          key={`documents-${request.id}`}
+          submittedDocuments={request.submittedDocuments}
+          pendingDocument={request.pendingDocument}
+          status={request.status}
+        />
       </section>
+      {request.status === "Aprovada" && request.proposal && (
+        <div className={styles.proposal}>
+          <RequestProposal key={`proposal-${request.id}`} proposal={request.proposal} />
+        </div>
+      )}
       <div className={styles.comments}>
         <RequestComments key={`comments-${request.id}`} />
       </div>
