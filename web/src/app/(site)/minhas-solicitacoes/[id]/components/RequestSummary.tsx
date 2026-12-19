@@ -40,7 +40,7 @@ export default function RequestSummary({
         <div className={styles.row}><dt className={styles.label}>Valor solicitado</dt><dd className={styles.value}>{currency.format(request.amount)}</dd></div>
         <div className={styles.row}><dt className={styles.label}>Prazo</dt><dd className={styles.value}>{request.installments} parcelas</dd></div>
         <div className={styles.row}><dt className={styles.label}>Data da solicitação</dt><dd className={styles.value}>{dateFormat.format(new Date(`${request.date}T00:00:00Z`))}</dd></div>
-        <div className={styles.row}><dt className={styles.label}>Renda mensal</dt><dd className={styles.value}>{request.maskedIncome}</dd></div>
+        <div className={styles.row}><dt className={styles.label}>Renda mensal</dt><dd className={styles.value}>{request.income}</dd></div>
         <div className={styles.row}><dt className={styles.label}>Finalidade</dt><dd className={styles.value}>{request.purpose}</dd></div>
       </dl>
       {canCancel && (
