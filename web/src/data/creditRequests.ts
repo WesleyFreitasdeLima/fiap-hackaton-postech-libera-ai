@@ -16,6 +16,7 @@ export type CreditRequest = {
   history: { date: string; description: string }[];
   submittedDocuments?: string[];
   pendingDocument?: string;
+  rejectionReason?: string;
   proposal?: {
     amount: number;
     interestRate: number;
@@ -107,6 +108,7 @@ export const creditRequests: CreditRequest[] = [
     status: "Reprovada",
     purpose: "Aquisição de veículo",
     income: 7300,
+    rejectionReason: "Após a análise, sua solicitação de crédito não foi aprovada. Para mais informações sobre o resultado, utilize os comentários abaixo.",
     comments: [
       { author: "cliente", text: "Gostaria de acompanhar o resultado da minha solicitação." },
       { author: "analista", text: "Olá! A análise foi concluída e a solicitação não foi aprovada." },

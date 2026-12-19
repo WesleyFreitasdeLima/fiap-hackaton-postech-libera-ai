@@ -61,7 +61,7 @@ export default async function DetalhesSolicitacao({
       )}
       {request.status === "Reprovada" && (
         <div className={styles.proposal}>
-          <RequestRejectedProposal key={`rejected-proposal-${request.id}`} />
+          <RequestRejectedProposal key={`rejected-proposal-${request.id}`} reason={request.rejectionReason} />
         </div>
       )}
       <div className={styles.comments}>

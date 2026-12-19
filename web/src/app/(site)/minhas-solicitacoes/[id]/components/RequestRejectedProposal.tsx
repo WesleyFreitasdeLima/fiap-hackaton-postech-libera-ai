@@ -4,13 +4,12 @@ const styles = {
   description: "mt-2 text-sm leading-6 text-text-muted",
 };
 
-export default function RequestRejectedProposal() {
+export default function RequestRejectedProposal({ reason }: { reason?: string }) {
   return (
     <section className={styles.card} aria-labelledby="request-rejected-proposal">
       <h2 id="request-rejected-proposal" className={styles.title}>Proposta não aprovada</h2>
       <p className={styles.description}>
-        Após a análise, sua solicitação de crédito não foi aprovada.
-        Para mais informações sobre o resultado, utilize os comentários abaixo.
+        {reason?.trim() ? reason : "Motivo da reprovação não informado."}
       </p>
     </section>
   );
