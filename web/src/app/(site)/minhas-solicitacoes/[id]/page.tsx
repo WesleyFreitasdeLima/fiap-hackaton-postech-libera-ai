@@ -59,7 +59,7 @@ export default async function DetalhesSolicitacao({
         </div>
       )}
       <div className={styles.comments}>
-        <RequestComments key={`comments-${request.id}`} />
+        <RequestComments key={`comments-${request.id}`} initialComments={request.comments} />
       </div>
     </main>
   );
