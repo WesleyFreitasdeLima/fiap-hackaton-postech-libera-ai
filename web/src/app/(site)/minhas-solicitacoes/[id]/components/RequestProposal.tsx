@@ -38,6 +38,7 @@ export default function RequestProposal({ proposal, deadline, expired, canDecide
         <div className={styles.row}><dt className={styles.label}>Valor proposto</dt><dd className={styles.value}>{currency.format(proposal.amount)}</dd></div>
         <div className={styles.row}><dt className={styles.label}>Taxa de juros</dt><dd className={styles.value}>{proposal.interestRate.toLocaleString("pt-BR")}% ao mês</dd></div>
         <div className={styles.row}><dt className={styles.label}>Prazo</dt><dd className={styles.value}>{proposal.installments} parcelas</dd></div>
+        <div className={styles.row}><dt className={styles.label}>Parcela mensal</dt><dd className={styles.value}>{currency.format(proposal.monthlyInstallment)}</dd></div>
         <div className={styles.row}><dt className={styles.label}>Válida até</dt><dd className={styles.value}>{deadlineFormat.format(new Date(deadline))} (horário de Brasília)</dd></div>
       </dl>
       <p className={styles.description}>

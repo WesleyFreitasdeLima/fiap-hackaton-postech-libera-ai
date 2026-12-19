@@ -6,13 +6,14 @@ export type CreditRequest = {
   date: string;
   status: string;
   purpose: string;
-  income: string;
+  income: number;
   history: { date: string; description: string }[];
   pendingDocument?: string;
   proposal?: {
     amount: number;
     interestRate: number;
     installments: number;
+    monthlyInstallment: number;
     approvedAt: string;
   };
 };
@@ -30,7 +31,7 @@ export const creditRequests: CreditRequest[] = [
     date: "2026-11-18",
     status: "Em análise",
     purpose: "Reforma residencial",
-    income: "R$ 5.500,00",
+    income: 1500,
     history: [
       { date: "2026-11-18", description: "Solicitação recebida." },
       { date: "2026-11-20", description: "Solicitação em análise." },
@@ -46,7 +47,7 @@ export const creditRequests: CreditRequest[] = [
     date: "2026-10-25",
     status: "Aprovada",
     purpose: "Aquisição de veículo",
-    income: "R$ 8.200,00",
+    income: 8200,
     history: [
       { date: "2026-10-25", description: "Solicitação recebida." },
       { date: "2026-11-01", description: "Solicitação em análise." },
@@ -56,6 +57,7 @@ export const creditRequests: CreditRequest[] = [
       amount: 24000,
       interestRate: 1.8,
       installments: 24,
+      monthlyInstallment: 1244.55,
       approvedAt: "2026-12-15T12:00:00Z",
     },
   },
@@ -67,7 +69,7 @@ export const creditRequests: CreditRequest[] = [
     date: "2026-08-03",
     status: "Contratada",
     purpose: "Despesas pessoais",
-    income: "R$ 4.800,00",
+    income: 4800,
     history: [
       { date: "2026-08-03", description: "Solicitação recebida." },
       { date: "2026-08-10", description: "Crédito contratado." },
@@ -81,7 +83,7 @@ export const creditRequests: CreditRequest[] = [
     date: "2026-07-14",
     status: "Reprovada",
     purpose: "Aquisição de veículo",
-    income: "R$ 7.300,00",
+    income: 7300,
     history: [
       { date: "2026-07-14", description: "Solicitação recebida." },
       { date: "2026-07-21", description: "Solicitação reprovada após análise." },
@@ -95,7 +97,7 @@ export const creditRequests: CreditRequest[] = [
     date: "2026-06-08",
     status: "Cancelada",
     purpose: "Reforma residencial",
-    income: "R$ 3.900,00",
+    income: 3900,
     history: [
       { date: "2026-06-08", description: "Solicitação recebida." },
       { date: "2026-06-10", description: "Solicitação cancelada." },
