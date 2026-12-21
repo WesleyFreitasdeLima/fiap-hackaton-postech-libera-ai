@@ -3,14 +3,10 @@
 import Link from "next/link";
 import { useState } from "react";
 import type { FormEvent } from "react";
+import { modalities } from "@/data/creditModalities";
 import SimulationForm from "./components/SimulationForm";
 import SimulationResult from "./components/SimulationResult";
 import type { Simulation } from "./components/SimulationResult";
-
-const modalities = [
-  { value: "pessoal", label: "Crédito pessoal", interestRate: 20 },
-  { value: "financiamento", label: "Financiamento", interestRate: 15 },
-];
 
 const styles = {
   main: "mx-auto max-w-6xl px-6 py-16 sm:px-10 sm:py-20",
