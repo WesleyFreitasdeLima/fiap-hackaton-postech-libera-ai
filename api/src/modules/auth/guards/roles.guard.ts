@@ -11,7 +11,7 @@ import type { AuthenticatedRequest } from '../interfaces/authenticated-request.i
  * Returning `false` makes NestJS respond with HTTP 403 Forbidden.
  */
 @Injectable()
-export class RolesGuard implements CanActivate {
+export class  RolesGuard implements CanActivate {
   constructor(private readonly reflector: Reflector) {}
 
   canActivate(executionContext: ExecutionContext): boolean {

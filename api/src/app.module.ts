@@ -4,6 +4,8 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { dataSourceOptions } from './config/typeorm.config';
 import { AuthModule } from './modules/auth/auth.module';
 import { HealthModule } from './modules/health/health.module';
+import { ModalidadeModule } from './modules/modalidade/modalidade.module';
+import { SolicitacaoModule } from './modules/solicitacao/solicitacao.module';
 
 @Module({
   imports: [
@@ -19,6 +21,8 @@ import { HealthModule } from './modules/health/health.module';
     }),
     HealthModule,
     AuthModule,
+    ModalidadeModule,
+    SolicitacaoModule,
   ],
 })
 export class AppModule {}

@@ -93,6 +93,7 @@ cp api/.env.example api/.env
 
 Verifique as variáveis principais no `api/.env`:
 
+- `DATABASE_URL`: Url da aplicação do backend
 - `DB_HOST`, `DB_PORT`, `DB_USERNAME`, `DB_PASSWORD`, `DB_NAME`: conexão com o PostgreSQL
 - `JWT_SECRET` e `JWT_EXPIRES_IN`: chave de assinatura e expiração dos tokens JWT
 - `SEED_DEFAULT_PASSWORD`: senha usada para criar automaticamente os usuários de teste na subida da API (se ficar vazia, o seed é ignorado)
