@@ -1,0 +1,11 @@
+$kind: http-request
+url: "{{base_url}}modalidade/e9bcc264-0e50-4158-8d32-839ed4c6ff1f"
+method: PUT
+body:
+  type: json
+  content: "{\r\n    \"taxa\": 15\r\n}"
+auth:
+  type: bearer
+  credentials:
+    token: "{{jwt_token}}"
+order: 5000

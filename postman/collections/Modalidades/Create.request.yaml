@@ -1,0 +1,17 @@
+$kind: http-request
+url: "{{base_url}}modalidade"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"descricao\": \"Teste\",\r
+
+    \    \"taxa\": 14\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{jwt_token}}"
+order: 3000

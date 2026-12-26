@@ -22,8 +22,11 @@ import { RolesGuard } from '../auth/guards/roles.guard';
 import { Roles } from '../auth/decorators/roles.decorator';
 import { UserRole } from '../users/enums/user-role.enum';
 
-import type { Request } from 'express';
+import type { Request, Response } from 'express';
 import { SimulacaoDto, IResultadoSimulacao } from './dto/simulacao.dto';
+
+import { DocumentoService } from '../documentos/documento.service';
+import { StorageService } from '../../storage/storage.service';
 
 interface AuthenticatedRequest extends Request {
   user: {
@@ -32,27 +35,50 @@ interface AuthenticatedRequest extends Request {
     role: UserRole;
   };
 }
-type SolicitacaoResponse = Omit<Solicitacao, 'modalidade' | 'user'> & {
+
+type UsuarioResumo = {
+  id: string;
+  name: string;
+};
+
+type SolicitacaoResponse = Omit<
+  Solicitacao,
+  'modalidade' | 'user' | 'comentarios' | 'documentos'
+> & {
   modalidade: {
     id: string;
     descricao: string;
     taxa: number;
   } | null;
-  user: {
+
+  user: UsuarioResumo | null;
+
+  comentarios: {
     id: string;
-    name: string;
-  } | null;
+    texto: string;
+    user: UsuarioResumo;
+  }[];
+
+  documentos: {
+    id: string;
+    caminho: string;
+    user: UsuarioResumo;
+  }[];
 };
 
 @Controller('solicitacoes')
 export class SolicitacaoController {
-  constructor(private readonly solicitacaoService: SolicitacaoService) {}
+  constructor(
+    private readonly solicitacaoService: SolicitacaoService,
+    private readonly documentoService: DocumentoService,
+    private readonly storageService: StorageService,
+  ) {}
 
   @Get('list')
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(UserRole.ANALISTA)
   async list() {
-    const lista: SolicitacaoResponse[] = await this.solicitacaoService.list();
+    const lista: Solicitacao[] = await this.solicitacaoService.list();
 
     return lista.map((item) => ({
       ...item,
@@ -64,14 +90,36 @@ export class SolicitacaoController {
           }
         : null,
       user: item.user ? { id: item.user.id, name: item.user.name } : null,
+      comentarios:
+        item.comentarios?.map((comentario) => ({
+          id: comentario.id,
+          texto: comentario.texto,
+          user: {
+            id: comentario.user.id,
+            name: comentario.user.name,
+          },
+        })) ?? [],
+      documentos:
+        item.documentos?.map((documento) => ({
+          id: documento.id,
+          caminho: documento.caminho.replace(
+            documento.nomeArquivo,
+            'visualizar',
+          ),
+          user: {
+            id: documento.user.id,
+            name: documento.user.name,
+          },
+        })) ?? [],
     }));
   }
 
   @Get('me')
   @UseGuards(JwtAuthGuard, RolesGuard)
   async listMe(@Req() req: AuthenticatedRequest) {
-    const lista: SolicitacaoResponse[] =
-      await this.solicitacaoService.listByUsuario(req.user.id);
+    const lista: Solicitacao[] = await this.solicitacaoService.listByUsuario(
+      req.user.id,
+    );
 
     return lista.map((item) => ({
       ...item,
@@ -83,6 +131,24 @@ export class SolicitacaoController {
           }
         : null,
       user: item.user ? { id: item.user.id, name: item.user.name } : null,
+      comentarios:
+        item.comentarios?.map((comentario) => ({
+          id: comentario.id,
+          texto: comentario.texto,
+          user: {
+            id: comentario.user.id,
+            name: comentario.user.name,
+          },
+        })) ?? [],
+      documentos:
+        item.documentos?.map((documento) => ({
+          id: documento.id,
+          caminho: `/solicitacoes/${item.id}/documentos/${documento.id}/visualizar`,
+          user: {
+            id: documento.user.id,
+            name: documento.user.name,
+          },
+        })) ?? [],
     }));
   }
 
@@ -103,6 +169,24 @@ export class SolicitacaoController {
           }
         : null,
       user: dado.user ? { id: dado.user.id, name: dado.user.name } : null,
+      comentarios:
+        dado.comentarios?.map((comentario) => ({
+          id: comentario.id,
+          texto: comentario.texto,
+          user: {
+            id: comentario.user.id,
+            name: comentario.user.name,
+          },
+        })) ?? [],
+      documentos:
+        dado.documentos?.map((documento) => ({
+          id: documento.id,
+          caminho: `/solicitacoes/${dado.id}/documentos/${documento.id}/visualizar`,
+          user: {
+            id: documento.user.id,
+            name: documento.user.name,
+          },
+        })) ?? [],
     };
   }
 
@@ -136,7 +220,7 @@ export class SolicitacaoController {
   @Roles(UserRole.ANALISTA)
   async update(
     @Param('id', ParseUUIDPipe) id: string,
-    @Body() registerData: SolicitacaoDto,
+    @Body() registerData: Partial<SolicitacaoDto>,
   ): Promise<SolicitacaoResponse> {
     const dado: Solicitacao = await this.solicitacaoService.update(
       id,

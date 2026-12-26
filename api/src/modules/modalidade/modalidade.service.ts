@@ -54,7 +54,10 @@ export class ModalidadeService {
     return dado;
   }
 
-  async update(id: string, registerData: ModalidadeDto): Promise<Modalidade> {
+  async update(
+    id: string,
+    registerData: Partial<ModalidadeDto>,
+  ): Promise<Modalidade> {
     const modalidade = await this.modalidadeRepository.findOne({
       where: { id },
     });
@@ -63,21 +66,24 @@ export class ModalidadeService {
       throw new NotFoundException('Modalidade was not found');
     }
 
-    const descricao = registerData.descricao.trim();
+    if (registerData.descricao) {
+      const descricao = registerData.descricao.trim();
 
-    const modalidadeAlreadyExists = await this.modalidadeRepository.exists({
-      where: {
-        descricao,
-        id: Not(id),
-      },
-    });
+      const modalidadeAlreadyExists = await this.modalidadeRepository.exists({
+        where: {
+          descricao,
+          id: Not(id),
+        },
+      });
 
-    if (modalidadeAlreadyExists) {
-      throw new ConflictException('Modalidade is already created');
+      if (modalidadeAlreadyExists) {
+        throw new ConflictException('Modalidade is already created');
+      }
+
+      modalidade.descricao = descricao;
     }
 
-    modalidade.descricao = descricao;
-    modalidade.taxa = registerData.taxa;
+    modalidade.taxa = registerData.taxa ?? modalidade.taxa;
 
     return this.modalidadeRepository.save(modalidade);
   }

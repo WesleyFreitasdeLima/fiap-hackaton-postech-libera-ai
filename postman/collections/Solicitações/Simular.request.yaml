@@ -1,0 +1,21 @@
+$kind: http-request
+url: "{{base_url}}solicitacoes/simular"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"valor\": 1000,\r
+
+    \    \"prazo\": 24,\r
+
+    \    \"renda\": 1621,\r
+
+    \    \"modalidade\": \"ce579b56-a484-461a-9809-beb06d20debd\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{jwt_token}}"
+order: 1000

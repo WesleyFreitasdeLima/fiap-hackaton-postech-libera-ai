@@ -1,0 +1,17 @@
+$kind: http-request
+url: "{{base_url}}comentarios"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"texto\": \"Teste Comentário\",\r
+
+    \    \"solicitacao\": \"efb40703-309f-4a76-b96e-646fb1e315b7\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{jwt_token}}"
+order: 5000

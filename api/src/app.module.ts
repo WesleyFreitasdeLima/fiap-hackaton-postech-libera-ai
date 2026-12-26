@@ -6,6 +6,8 @@ import { AuthModule } from './modules/auth/auth.module';
 import { HealthModule } from './modules/health/health.module';
 import { ModalidadeModule } from './modules/modalidade/modalidade.module';
 import { SolicitacaoModule } from './modules/solicitacao/solicitacao.module';
+import { ComentarioModule } from './modules/comentario/comentario.module';
+import { DocumentoModule } from './modules/documentos/documento.module';
 
 @Module({
   imports: [
@@ -23,6 +25,8 @@ import { SolicitacaoModule } from './modules/solicitacao/solicitacao.module';
     AuthModule,
     ModalidadeModule,
     SolicitacaoModule,
+    ComentarioModule,
+    DocumentoModule
   ],
 })
 export class AppModule {}

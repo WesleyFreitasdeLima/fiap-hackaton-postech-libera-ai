@@ -27,6 +27,12 @@ export class SolicitacaoService {
       relations: {
         modalidade: true,
         user: true,
+        comentarios: {
+          user: true,
+        },
+        documentos: {
+          user: true,
+        },
       },
       order: {
         createdAt: 'DESC',
@@ -44,6 +50,12 @@ export class SolicitacaoService {
       relations: {
         modalidade: true,
         user: true,
+        comentarios: {
+          user: true,
+        },
+        documentos: {
+          user: true,
+        },
       },
       order: {
         createdAt: 'DESC',
@@ -57,6 +69,12 @@ export class SolicitacaoService {
       relations: {
         modalidade: true,
         user: true,
+        comentarios: {
+          user: true,
+        },
+        documentos: {
+          user: true,
+        },
       },
     });
 
@@ -78,10 +96,10 @@ export class SolicitacaoService {
       prazo: registerData.prazo,
       finalidade: registerData.finalidade.trim(),
       renda: registerData.renda,
-      modalidade : {
+      modalidade: {
         id: modalidade.id,
         descricao: modalidade.descricao,
-        taxa: modalidade.taxa
+        taxa: modalidade.taxa,
       },
       user: {
         id: userId,
@@ -91,15 +109,22 @@ export class SolicitacaoService {
     return this.solicitacaoRepository.save(solicitacao);
   }
 
-  async update(id: string, registerData: SolicitacaoDto): Promise<Solicitacao> {
+  async update(
+    id: string,
+    registerData: Partial<SolicitacaoDto>,
+  ): Promise<Solicitacao> {
     const solicitacao = await this.findById(id);
-    const modalidade = await this.findModalidade(registerData.modalidade);
 
-    solicitacao.valor = registerData.valor;
-    solicitacao.prazo = registerData.prazo;
-    solicitacao.finalidade = registerData.finalidade.trim();
-    solicitacao.renda = registerData.renda;
-    solicitacao.modalidade = modalidade;
+    solicitacao.valor = registerData.valor ?? solicitacao.valor;
+    solicitacao.prazo = registerData.prazo ?? solicitacao.prazo;
+    solicitacao.finalidade =
+      registerData.finalidade?.trim() ?? solicitacao.finalidade;
+    solicitacao.renda = registerData.renda ?? solicitacao.renda;
+
+    if (registerData.modalidade) {
+      const modalidade = await this.findModalidade(registerData.modalidade);
+      solicitacao.modalidade = modalidade;
+    }
 
     return this.solicitacaoRepository.save(solicitacao);
   }

@@ -10,6 +10,9 @@ export class CreateSolicitacaoTable1798233470070 implements MigrationInterface {
       START WITH 1
       INCREMENT BY 1;
     `);
+    await queryRunner.query(
+      `CREATE TYPE "public"."solicitacoes_status_enum" AS ENUM('SOLICITADA', 'EM_ANALISE', 'APROVADA', 'CONTRATADA', 'PENDENTE_DOCUMENTO', 'REPROVADA', 'CANCELADA')`,
+    );
 
     // Cria a tabela
     await queryRunner.query(`
@@ -20,6 +23,7 @@ export class CreateSolicitacaoTable1798233470070 implements MigrationInterface {
         "prazo" integer NOT NULL,
         "finalidade" character varying(255) NOT NULL,
         "renda" double precision NOT NULL,
+        "status" "public"."solicitacoes_status_enum" NOT NULL DEFAULT 'SOLICITADA',
         "created_at" TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT now(),
         "updated_at" TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT now(),
         "modalidadeId" uuid NOT NULL,
@@ -60,5 +64,6 @@ export class CreateSolicitacaoTable1798233470070 implements MigrationInterface {
 
   public async down(queryRunner: QueryRunner): Promise<void> {
     await queryRunner.query(`DROP TABLE "solicitacoes"`);
+    await queryRunner.query(`DROP TYPE "public"."solicitacoes_status_enum"`);
   }
 }

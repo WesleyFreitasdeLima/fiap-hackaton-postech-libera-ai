@@ -4,11 +4,15 @@ import {
   Entity,
   JoinColumn,
   ManyToOne,
+  OneToMany,
   PrimaryGeneratedColumn,
   UpdateDateColumn,
 } from 'typeorm';
 import { User } from '../../users/entities/user.entity';
 import { Modalidade } from '../../modalidade/entities/modalidade.entity';
+import { Comentario } from '../../comentario/entities/comentario.entity';
+import { Documento } from '../../documentos/entities/documento.entity';
+import { SolicitacaoStatus } from '../enums/solicitacao-status.enum';
 
 @Entity('solicitacoes')
 export class Solicitacao {
@@ -42,6 +46,13 @@ export class Solicitacao {
   @Column({ type: 'float', unsigned: true })
   renda: number;
 
+  @Column({
+    type: 'enum',
+    enum: SolicitacaoStatus,
+    default: SolicitacaoStatus.SOLICITADA,
+  })
+  status: SolicitacaoStatus;
+
   @ManyToOne(() => User, {
     nullable: false,
     onDelete: 'RESTRICT',
@@ -54,4 +65,10 @@ export class Solicitacao {
 
   @UpdateDateColumn({ name: 'updated_at', type: 'timestamptz' })
   updatedAt: Date;
+
+  @OneToMany(() => Comentario, (comentario) => comentario.solicitacao)
+  comentarios: Comentario[];
+
+  @OneToMany(() => Documento, (documento) => documento.solicitacao)
+  documentos: Documento[];
 }

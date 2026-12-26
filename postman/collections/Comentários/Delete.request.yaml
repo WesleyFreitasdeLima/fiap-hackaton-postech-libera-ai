@@ -1,0 +1,8 @@
+$kind: http-request
+url: "{{base_url}}comentarios/f4b3a710-3459-4946-bfbc-d3111082cc73"
+method: DELETE
+auth:
+  type: bearer
+  credentials:
+    token: "{{jwt_token}}"
+order: 7000

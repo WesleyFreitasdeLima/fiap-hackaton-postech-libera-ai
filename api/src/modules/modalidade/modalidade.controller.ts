@@ -55,7 +55,7 @@ export class ModalidadeController {
   @HttpCode(HttpStatus.OK)
   update(
     @Param('id', ParseUUIDPipe) id: string,
-    @Body() registerData: ModalidadeDto,
+    @Body() registerData: Partial<ModalidadeDto>,
   ): Promise<Modalidade> {
     return this.modalidadeService.update(id, registerData);
   }

@@ -1,0 +1,17 @@
+$kind: http-request
+url: "{{base_url}}auth/register"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"name\": \"Paulo\",\r
+
+    \    \"email\": \"teste@teste.com\",\r
+
+    \    \"cpf\": \"398.871.680-41\",\r
+
+    \    \"password\": \"12345678\"\r
+
+    }"
+order: 1870

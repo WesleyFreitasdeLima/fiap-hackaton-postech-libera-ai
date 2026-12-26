@@ -1,0 +1,9 @@
+$kind: http-request
+description: ""
+url: "{{base_url}}documentos/7164ad62-3766-477e-adc0-d873be463e87/visualizar"
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{jwt_token}}"
+order: 3000
