@@ -93,6 +93,7 @@ cp api/.env.example api/.env
 
 Verifique as variáveis principais no `api/.env`:
 
+- `DATABASE_URL`: Url da aplicação do backend
 - `DB_HOST`, `DB_PORT`, `DB_USERNAME`, `DB_PASSWORD`, `DB_NAME`: conexão com o PostgreSQL
 - `JWT_SECRET` e `JWT_EXPIRES_IN`: chave de assinatura e expiração dos tokens JWT
 - `SEED_DEFAULT_PASSWORD`: senha usada para criar automaticamente os usuários de teste na subida da API (se ficar vazia, o seed é ignorado)
@@ -122,12 +123,38 @@ npm run lint
 
 ## Endpoints Iniciais Disponíveis
 
-| Método | Rota             | Acesso      | Descrição                                             |
-| :----- | :--------------- | :---------- | :---------------------------------------------------- |
-| `GET`  | `/health`        | Público     | Verifica disponibilidade da API e conexão com o banco |
-| `POST` | `/auth/register` | Público     | Cadastra um novo usuário com perfil `CLIENTE`         |
-| `POST` | `/auth/login`    | Público     | Autentica usuário e retorna token JWT                 |
-| `GET`  | `/auth/me`       | Autenticado | Retorna os dados do usuário logado com CPF mascarado  |
+| Método   | Rota                         | Acesso      | Descrição                                             |
+| :------- | :--------------------------- | :---------- | :---------------------------------------------------- |
+| `GET`    | `/health`                    | Público     | Verifica disponibilidade da API e conexão com o banco |
+| `POST`   | `/auth/register`             | Público     | Cadastra um novo usuário com perfil `CLIENTE`         |
+| `POST`   | `/auth/login`                | Público     | Autentica usuário e retorna token JWT                 |
+| `GET`    | `/auth/me`                   | Autenticado | Retorna os dados do usuário logado com CPF mascarado  |
+|          |                              |             |                                                       |
+| `GET`    | `/modalidade/list`           | Autenticado | Retorna os dados das Modalidades                      |
+| `GET`    | `/modalidade/:id`            | Autenticado | Retorna os dados de uma modalidade                    |
+| `POST`   | `/modalidade`                | Autenticado | Cria uma modalidade                                   |
+| `PUT`    | `/modalidade/:id`            | Autenticado | Altera os dados de uma modalidade                     |
+| `DELETE` | `/modalidade/:id`            | Autenticado | Excluí uma modalidade                                 |
+|          |                              |             |                                                       |
+| `POST`   | `/solicitacoes/simular`      | Público     | Realiza uma simulção                                  |
+| `GET`    | `/solicitacoes/list`         | Autenticado | Retorna os dados das solicitações                     |
+| `GET`    | `/solicitacoes/me`           | Autenticado | Retorna os dados das solicitações do usuário logado   |
+| `GET`    | `/solicitacoes/:id`          | Autenticado | Retorna os dados de uma solicitação                   |
+| `POST`   | `/solicitacoes`              | Autenticado | Cria uma solicitação                                  |
+| `PUT`    | `/solicitacoes/:id`          | Autenticado | Altera os dados de uma solicitação                    |
+| `DELETE` | `/solicitacoes/:id`          | Autenticado | Excluí uma solicitação                                |
+|          |                              |             |                                                       |
+| `GET`    | `/comentarios/list/:id`      | Autenticado | Retorna os comentários de uma solicitação             |
+| `GET`    | `/comentarios/:id`           | Autenticado | Retorna os dados de um comentário                     |
+| `POST`   | `/comentarios`               | Autenticado | Cria uma comentário                                   |
+| `PUT`    | `/comentarios/:id`           | Autenticado | Altera os dados de uma comentário                     |
+| `DELETE` | `/comentarios/:id`           | Autenticado | Excluí um comentário                                  |
+|          |                              |             |                                                       |
+| `GET`    | `/documentos/:id/visualizar` | Autenticado | Visualiza um documento                                |
+| `POST`   | `/documentos/:id`            | Autenticado | Anexa um documento                                    |
+| `DELETE` | `/documentos/:id`            | Autenticado | Excluí um documento                                   |
+
+Na pasta `postman/`, se encontra as rotas acima para utilização/testes.
 
 ## Usuários de Teste (Seed Automático)
 

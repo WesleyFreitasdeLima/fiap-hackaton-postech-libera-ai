@@ -1,0 +1,8 @@
+$kind: http-request
+url: "{{base_url}}comentarios/list/8957c906-a0a1-41c4-968a-fdda102d48ba"
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{jwt_token}}"
+order: 3000
