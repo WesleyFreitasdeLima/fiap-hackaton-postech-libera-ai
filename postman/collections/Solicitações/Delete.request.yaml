@@ -1,0 +1,8 @@
+$kind: http-request
+url: "{{base_url}}solicitacoes/e54fb9ad-4175-4567-b882-af2f30600509"
+method: DELETE
+auth:
+  type: bearer
+  credentials:
+    token: "{{jwt_token}}"
+order: 7000

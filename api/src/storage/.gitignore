@@ -1,0 +1,4 @@
+
+/documentos/solicitacoes/.*
+!/documentos/solicitacoes/
+!.gitkeep

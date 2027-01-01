@@ -1,0 +1,8 @@
+$kind: http-request
+url: "{{base_url}}documentos/5ff30305-ca4e-4cd4-8b4a-4f7ee7d9009b"
+method: DELETE
+auth:
+  type: bearer
+  credentials:
+    token: "{{jwt_token}}"
+order: 1000

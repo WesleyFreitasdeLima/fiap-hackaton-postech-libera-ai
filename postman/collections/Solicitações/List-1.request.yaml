@@ -1,0 +1,9 @@
+$kind: http-request
+name: List
+url: "{{base_url}}solicitacoes/list"
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{jwt_token}}"
+order: 2000

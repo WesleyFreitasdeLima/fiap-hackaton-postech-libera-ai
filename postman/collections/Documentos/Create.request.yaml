@@ -1,0 +1,17 @@
+$kind: http-request
+url: "{{base_url}}documentos/efb40703-309f-4a76-b96e-646fb1e315b7"
+method: POST
+body:
+  type: formdata
+  content:
+    - type: file
+      key: arquivo
+      src:
+        - /C:/Users/paulo/Downloads/document.pdf
+      description: ""
+      disabled: false
+auth:
+  type: bearer
+  credentials:
+    token: "{{jwt_token}}"
+order: 2000
